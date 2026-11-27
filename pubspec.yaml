@@ -2,7 +2,7 @@ name: trivia_game
 description: Lammh (لمة) - A team-based trivia game application built with Flutter and Firebase.
 publish_to: 'none'
 
-version: 1.0.0+17
+version: 1.0.0+18
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -41,6 +41,7 @@ dependencies:
   json_annotation: ^4.8.0
   share_plus: ^13.3.1
   cloud_functions: ^6.5.1
+  in_app_purchase: ^3.3.1
 
 dev_dependencies:
   flutter_test:

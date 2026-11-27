@@ -11,6 +11,7 @@
     "deploy": "firebase deploy --only functions --project allmahgame"
   },
   "dependencies": {
+    "@apple/app-store-server-library": "^3.1.0",
     "firebase-admin": "^12.7.0",
     "firebase-functions": "^6.1.0"
   }

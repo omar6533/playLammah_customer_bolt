@@ -99,3 +99,7 @@ exports.sendPasswordResetEmail = onCall(callableOptions, async (request) => {
   logger.info('Password reset email sent');
   return { sent: true };
 });
+
+const purchases = require('./purchases');
+exports.redeemApplePurchase = purchases.redeemApplePurchase;
+exports.deleteAccount = purchases.deleteAccount;

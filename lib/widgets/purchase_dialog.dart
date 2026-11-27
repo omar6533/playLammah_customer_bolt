@@ -7,10 +7,13 @@ import '../theme/app_text_styles.dart';
 import '../theme/app_spacing.dart';
 import '../services/payment_service.dart';
 import '../services/store_service.dart';
+import '../services/apple_iap_service.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import '../bloc/auth/auth_bloc.dart';
 import '../bloc/auth/auth_state.dart';
 import '../bloc/user/user_bloc.dart';
 import '../bloc/user/user_state.dart';
+import '../bloc/user/user_event.dart';
 import '../routes/app_router.dart';
 import 'custom_error_dialog.dart';
 
@@ -32,7 +35,8 @@ class PurchaseDialog {
   }) {
     // Capture BLoC states and router BEFORE showing dialog
     final authState = context.read<AuthBloc>().state;
-    final userState = context.read<UserBloc>().state;
+    final userBloc = context.read<UserBloc>();
+    final userState = userBloc.state;
     final router = context.router;
 
     showDialog(
@@ -95,6 +99,14 @@ class PurchaseDialog {
                   ),
                   Flexible(
                     child: _PurchaseDialogBody(
+                      onApplePurchase: (package, product) => _handleApplePurchase(
+                        dialogContext: dialogContext,
+                        package: package,
+                        product: product,
+                        authState: authState,
+                        userBloc: userBloc,
+                        router: router,
+                      ),
                       onPurchase: (package, promo) async {
                         final success = await _handlePackagePurchase(
                           dialogContext: dialogContext,
@@ -120,6 +132,65 @@ class PurchaseDialog {
         ),
       ),
     );
+  }
+
+  static Future<void> _handleApplePurchase({
+    required BuildContext dialogContext,
+    required GamePackage package,
+    required ProductDetails product,
+    required AuthState authState,
+    required UserBloc userBloc,
+    required StackRouter router,
+  }) async {
+    if (authState is! Authenticated) {
+      CustomErrorDialog.show(
+        context: dialogContext,
+        title: 'خطأ في البيانات',
+        message: 'يرجى تسجيل الدخول أولاً',
+      );
+      return;
+    }
+
+    showDialog(
+      context: dialogContext,
+      barrierDismissible: false,
+      builder: (ctx) => const Center(
+        child: CircularProgressIndicator(color: AppColors.white),
+      ),
+    );
+
+    final outcome = AppleIapService.instance.events.first;
+    try {
+      await AppleIapService.instance.buy(product);
+    } catch (e) {
+      debugPrint('💳 Apple purchase error: $e');
+    }
+    final event = await outcome.timeout(
+      const Duration(minutes: 5),
+      onTimeout: () => const ApplePurchaseCanceled(),
+    );
+
+    if (dialogContext.mounted) Navigator.of(dialogContext).pop(); // loader
+
+    switch (event) {
+      case ApplePurchaseSucceeded(:final transactionId, :final gamesAdded):
+        userBloc.add(LoadUserEvent(userId: authState.userId));
+        if (dialogContext.mounted) Navigator.of(dialogContext).pop(); // store
+        router.push(PaymentSuccessRoute(
+          invoiceId: transactionId,
+          gamesCount: gamesAdded > 0 ? gamesAdded : package.gameCount,
+        ));
+      case ApplePurchaseFailed(:final message):
+        if (dialogContext.mounted) {
+          CustomErrorDialog.show(
+            context: dialogContext,
+            title: 'عذراً، حدث خطأ',
+            message: message,
+          );
+        }
+      case ApplePurchaseCanceled():
+        break;
+    }
   }
 
   static Future<bool> _handlePackagePurchase({
@@ -232,8 +303,9 @@ class PurchaseDialog {
 
 class _PurchaseDialogBody extends StatefulWidget {
   final Future<void> Function(GamePackage package, PromoCode? promo) onPurchase;
+  final Future<void> Function(GamePackage package, ProductDetails product) onApplePurchase;
 
-  const _PurchaseDialogBody({required this.onPurchase});
+  const _PurchaseDialogBody({required this.onPurchase, required this.onApplePurchase});
 
   @override
   State<_PurchaseDialogBody> createState() => _PurchaseDialogBodyState();
@@ -242,7 +314,19 @@ class _PurchaseDialogBody extends StatefulWidget {
 class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
   final _store = StoreService();
   final _promoController = TextEditingController();
-  late Future<List<GamePackage>> _packages = _store.getActivePackages();
+  final bool _useApple = AppleIapService.isEnabled;
+  Map<String, ProductDetails> _products = {};
+  late Future<List<GamePackage>> _packages = _loadPackages();
+
+  /// On iOS only packages that exist as products in App Store Connect can be
+  /// bought, and Apple's localized price is shown instead of ours.
+  Future<List<GamePackage>> _loadPackages() async {
+    final packages = await _store.getActivePackages();
+    if (!_useApple) return packages;
+    _products = await AppleIapService.instance
+        .loadProducts(packages.map((p) => p.appleProductId).toSet());
+    return packages.where((p) => _products.containsKey(p.appleProductId)).toList();
+  }
   PromoCode? _promo;
   String? _promoError;
   bool _checkingPromo = false;
@@ -323,8 +407,11 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          _buildPromoField(),
+          // Promo codes are a website (Moyasar) feature; Apple sets iOS prices.
+          if (!_useApple) ...[
+            const SizedBox(height: AppSpacing.md),
+            _buildPromoField(),
+          ],
           const SizedBox(height: AppSpacing.lg),
           FutureBuilder<List<GamePackage>>(
             future: _packages,
@@ -339,7 +426,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
                 return _buildMessage(
                   'تعذر تحميل الباقات',
                   action: TextButton(
-                    onPressed: () => setState(() => _packages = _store.getActivePackages()),
+                    onPressed: () => setState(() => _packages = _loadPackages()),
                     child: const Text('إعادة المحاولة'),
                   ),
                 );
@@ -471,15 +558,20 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
   }
 
   Widget _buildPackageButton(GamePackage package) {
-    final discount = _promo?.discountPercent ?? 0;
-    final finalPrice = GamePackage.formatSar(package.discountedHalalas(discount));
+    final product = _products[package.appleProductId];
+    final discount = _useApple ? 0 : (_promo?.discountPercent ?? 0);
+    final finalPrice = product != null
+        ? product.price
+        : GamePackage.formatSar(package.discountedHalalas(discount));
     final textStyle = AppTextStyles.extraLargeTvBold.copyWith(
       color: AppColors.white,
       fontSize: 20,
     );
 
     return InkWell(
-      onTap: () => widget.onPurchase(package, _promo),
+      onTap: () => product != null
+          ? widget.onApplePurchase(package, product)
+          : widget.onPurchase(package, _promo),
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(

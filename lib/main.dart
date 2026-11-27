@@ -14,6 +14,8 @@ import 'bloc/user/user_bloc.dart';
 import 'bloc/question/question_bloc.dart';
 import 'routes/app_router.dart';
 import 'theme/app_theme.dart';
+import 'services/apple_iap_service.dart';
+import 'dart:async';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +23,8 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  AppleIapService.instance.init();
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -63,22 +67,59 @@ class TriviaGameApp extends StatelessWidget {
             context.read<UserBloc>().add(LoadUserEvent(userId: state.userId));
           }
         },
-        child: MaterialApp.router(
-          title: AppConfig.appName,
-          theme: AppTheme.lightTheme(),
-          routerConfig: appRouter.config(),
-          debugShowCheckedModeBanner: false,
-          builder: (context, child) {
-            return MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                textScaleFactor:
-                    MediaQuery.of(context).textScaleFactor.clamp(0.8, 1.2),
-              ),
-              child: child!,
-            );
-          },
+        child: _ApplePurchaseRefresher(
+          child: MaterialApp.router(
+            title: AppConfig.appName,
+            theme: AppTheme.lightTheme(),
+            routerConfig: appRouter.config(),
+            debugShowCheckedModeBanner: false,
+            builder: (context, child) {
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaleFactor:
+                      MediaQuery.of(context).textScaleFactor.clamp(0.8, 1.2),
+                ),
+                child: child!,
+              );
+            },
+          ),
         ),
       ),
     );
   }
+}
+
+/// Refreshes the balance when StoreKit redelivers a purchase that was
+/// credited outside the store dialog (e.g. after an interrupted payment).
+class _ApplePurchaseRefresher extends StatefulWidget {
+  final Widget child;
+  const _ApplePurchaseRefresher({required this.child});
+
+  @override
+  State<_ApplePurchaseRefresher> createState() =>
+      _ApplePurchaseRefresherState();
+}
+
+class _ApplePurchaseRefresherState extends State<_ApplePurchaseRefresher> {
+  StreamSubscription<ApplePurchaseEvent>? _sub;
+
+  @override
+  void initState() {
+    super.initState();
+    _sub = AppleIapService.instance.events.listen((event) {
+      final auth = context.read<AuthBloc>().state;
+      if (event is ApplePurchaseSucceeded && auth is Authenticated) {
+        context.read<UserBloc>().add(LoadUserEvent(userId: auth.userId));
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

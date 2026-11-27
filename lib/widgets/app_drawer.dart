@@ -10,6 +10,7 @@ import '../bloc/auth/auth_event.dart';
 import '../bloc/auth/auth_state.dart';
 import '../bloc/user/user_state.dart';
 import '../bloc/user/user_bloc.dart';
+import '../services/app_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 
@@ -118,7 +119,23 @@ class AppDrawer extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(20),
                         child: isAuthenticated
-                            ? _logoutButton(context)
+                            ? Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  _logoutButton(context),
+                                  TextButton(
+                                    onPressed: () => _confirmDeleteAccount(context),
+                                    child: Text(
+                                      'حذف الحساب',
+                                      style: AppTextStyles.mediumRegular.copyWith(
+                                        color: const Color(0xFF999999),
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
                             : _loginButton(context),
                       ),
                     ],
@@ -170,6 +187,56 @@ class AppDrawer extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _confirmDeleteAccount(BuildContext context) async {
+    final router = context.router;
+    final messenger = ScaffoldMessenger.of(context);
+    final authBloc = context.read<AuthBloc>();
+    final navigator = Navigator.of(context);
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          title: const Text('حذف الحساب'),
+          content: const Text(
+            'سيتم حذف حسابك وألعابك ورصيدك نهائياً، ولا يمكن التراجع عن ذلك. هل أنت متأكد؟',
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('حذف نهائياً', style: TextStyle(color: AppColors.primaryRed)),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true) return;
+
+    showDialog(
+      context: navigator.context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator(color: AppColors.white)),
+    );
+    try {
+      await AppService().deleteAccount();
+      navigator.pop(); // loader
+      navigator.pop(); // drawer
+      authBloc.add(const LogoutEvent());
+      router.replaceAll([const HomeRoute()]);
+      messenger.showSnackBar(const SnackBar(
+        content: Text('تم حذف حسابك', textDirection: TextDirection.rtl),
+      ));
+    } catch (e) {
+      navigator.pop(); // loader
+      messenger.showSnackBar(const SnackBar(
+        content: Text('تعذر حذف الحساب، حاول مرة أخرى', textDirection: TextDirection.rtl),
+        backgroundColor: AppColors.primaryRed,
+      ));
+    }
   }
 
   Widget _logoutButton(BuildContext context) {

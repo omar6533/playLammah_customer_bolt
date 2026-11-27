@@ -71,6 +71,11 @@ class AppService {
     }
   }
 
+  Future<void> deleteAccount() async {
+    if (isMockMode) return _mockService.logoutUser();
+    await _firebaseService.deleteAccount();
+  }
+
   Future<void> logoutUser() async {
     if (isMockMode) {
       await _mockService.logoutUser();

@@ -9,12 +9,16 @@ class GamePackage {
   final Color color;
   final int gameCount;
 
+  /// The matching In-App Purchase product in App Store Connect.
+  final String appleProductId;
+
   const GamePackage({
     required this.id,
     required this.title,
     required this.priceSar,
     required this.color,
     required this.gameCount,
+    required this.appleProductId,
   });
 
   int get priceInHalalas => (priceSar * 100).round();
@@ -42,6 +46,9 @@ class GamePackage {
       priceSar: (d['price_sar'] as num?)?.toDouble() ?? 0,
       color: Color(int.tryParse('FF$hex', radix: 16) ?? 0xFFD64453),
       gameCount: (d['games_count'] as num?)?.toInt() ?? 0,
+      appleProductId: (d['apple_product_id'] as String?)?.trim().isNotEmpty == true
+          ? (d['apple_product_id'] as String).trim()
+          : 'com.play.playLammh.games${(d['games_count'] as num?)?.toInt() ?? 0}',
     );
   }
 }

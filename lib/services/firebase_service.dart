@@ -89,6 +89,12 @@ class FirebaseService {
     }
   }
 
+  /// Deletes the account and its data on the server, then signs out locally.
+  Future<void> deleteAccount() async {
+    await FirebaseFunctions.instance.httpsCallable('deleteAccount').call();
+    await _auth.signOut();
+  }
+
   Future<void> sendEmailVerification() async {
     if (await _sendViaFunction('sendVerificationEmail')) return;
     await _auth.setLanguageCode('ar');
