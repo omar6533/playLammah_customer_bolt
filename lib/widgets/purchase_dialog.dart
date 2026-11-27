@@ -610,7 +610,13 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
                   ),
               ],
             ),
-            Text(package.title, style: textStyle),
+            Text(
+              // Titles are written in Arabic in the admin.
+              AppLanguage.isEnglish && package.gameCount > 0
+                  ? (package.gameCount == 1 ? '1 game' : '${package.gameCount} games')
+                  : package.title,
+              style: textStyle,
+            ),
           ],
         ),
       ),

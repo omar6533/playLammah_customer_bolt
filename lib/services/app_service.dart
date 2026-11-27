@@ -61,6 +61,7 @@ class AppService {
     } else {
       final credential =
           await _firebaseService.signIn(email: email, password: password);
+      await _firebaseService.createMissingProfile(credential.user!);
       final profile =
           await _firebaseService.getUserProfile(credential.user!.uid);
       return {

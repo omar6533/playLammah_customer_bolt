@@ -132,6 +132,23 @@ class FirebaseService {
   }
 
   // User Profile Methods
+  /// Creates the profile for an account that signed in without one (e.g. an
+  /// interrupted sign-up), with the same defaults as [signUp].
+  Future<void> createMissingProfile(User user) async {
+    final ref = _firestore.collection('user_profiles').doc(user.uid);
+    if ((await ref.get()).exists) return;
+    final email = user.email ?? '';
+    await ref.set({
+      'id': user.uid,
+      'email': email,
+      'name': user.displayName ?? email.split('@').first,
+      'mobile': '',
+      'trials_remaining': 1,
+      'available_games': 0,
+      'created_at': FieldValue.serverTimestamp(),
+    });
+  }
+
   Future<UserProfile> getUserProfile(String userId) async {
     final doc = await _firestore.collection('user_profiles').doc(userId).get();
 
