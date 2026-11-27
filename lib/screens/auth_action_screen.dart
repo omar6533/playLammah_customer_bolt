@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -158,7 +159,7 @@ class _AuthActionScreenState extends State<AuthActionScreen> {
                         ],
                       ),
                       child: Directionality(
-                        textDirection: TextDirection.rtl,
+                        textDirection: AppLanguage.dir,
                         child: _buildContent(),
                       ),
                     ),
@@ -186,22 +187,22 @@ class _AuthActionScreenState extends State<AuthActionScreen> {
     if (_status == _Status.error) {
       return _message(
         icon: Icons.link_off,
-        title: _isReset ? 'تعذر تغيير كلمة المرور' : 'تعذر تفعيل الحساب',
+        title: _isReset ? 'تعذر تغيير كلمة المرور'.tr : 'تعذر تفعيل الحساب'.tr,
         body: _isReset
-            ? '$_error\nاطلب رابط استعادة جديد من صفحة تسجيل الدخول.'
-            : '$_error\nسجّل دخولك وستجد زر «إعادة إرسال رابط التفعيل».',
-        action: 'تسجيل الدخول',
+            ? '{a}\nاطلب رابط استعادة جديد من صفحة تسجيل الدخول.'.trf({'a': _error})
+            : '{a}\nسجّل دخولك وستجد زر «إعادة إرسال رابط التفعيل».'.trf({'a': _error}),
+        action: 'تسجيل الدخول'.tr,
         onAction: () => context.router.replaceAll([const LoginRoute()]),
       );
     }
     if (_status == _Status.done) {
       return _message(
         icon: Icons.verified_outlined,
-        title: _isReset ? 'تم تغيير كلمة المرور' : 'تم تفعيل حسابك 🎉',
+        title: _isReset ? 'تم تغيير كلمة المرور'.tr : 'تم تفعيل حسابك 🎉'.tr,
         body: _isReset
-            ? 'سجّل دخولك بكلمة المرور الجديدة.'
-            : 'حياك في لمّه وتحدي! سجّل دخولك وابدأ التحدي.',
-        action: _isReset ? 'تسجيل الدخول' : 'ابدأ اللعب',
+            ? 'سجّل دخولك بكلمة المرور الجديدة.'.tr
+            : 'حياك في لمّه وتحدي! سجّل دخولك وابدأ التحدي.'.tr,
+        action: _isReset ? 'تسجيل الدخول'.tr : 'ابدأ اللعب'.tr,
         // Not SplashRoute: the action query is still in the URL and would
         // route straight back here.
         onAction: () => context.router.replaceAll(
@@ -218,16 +219,16 @@ class _AuthActionScreenState extends State<AuthActionScreen> {
         const Icon(Icons.mark_email_read_outlined,
             size: 64, color: AppColors.primaryRed),
         const SizedBox(height: AppSpacing.md),
-        const Center(child: AuthTitle('تفعيل حسابك')),
+        Center(child: AuthTitle('تفعيل حسابك'.tr)),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'اضغط على الزر لتفعيل حسابك في لمّه وتحدي.',
+          'اضغط على الزر لتفعيل حسابك في لمّه وتحدي.'.tr,
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.grey.shade700, fontSize: 15),
         ),
         const SizedBox(height: AppSpacing.xl),
         PrimaryButton(
-          label: 'تفعيل الحساب',
+          label: 'تفعيل الحساب'.tr,
           onPressed: _verifyEmail,
           isLoading: _status == _Status.working,
         ),
@@ -241,7 +242,7 @@ class _AuthActionScreenState extends State<AuthActionScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Center(child: AuthTitle('كلمة مرور جديدة')),
+          Center(child: AuthTitle('كلمة مرور جديدة'.tr)),
           const SizedBox(height: AppSpacing.sm),
           Text(
             _resetEmail,
@@ -251,29 +252,29 @@ class _AuthActionScreenState extends State<AuthActionScreen> {
           ),
           const SizedBox(height: AppSpacing.xl),
           AuthFormField(
-            label: 'كلمة المرور الجديدة *',
-            hint: 'يرجى إدخال كلمة المرور',
+            label: 'كلمة المرور الجديدة *'.tr,
+            hint: 'يرجى إدخال كلمة المرور'.tr,
             controller: _passwordController,
             obscureText: _obscure,
             onToggleObscure: () => setState(() => _obscure = !_obscure),
             validator: (v) => (v == null || v.length < 6)
-                ? 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'
+                ? 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'.tr
                 : null,
           ),
           const SizedBox(height: AppSpacing.lg),
           AuthFormField(
-            label: 'تأكيد كلمة المرور *',
-            hint: 'أعد إدخال كلمة المرور',
+            label: 'تأكيد كلمة المرور *'.tr,
+            hint: 'أعد إدخال كلمة المرور'.tr,
             controller: _confirmController,
             obscureText: _obscure,
             onToggleObscure: () => setState(() => _obscure = !_obscure),
             validator: (v) => v != _passwordController.text
-                ? 'كلمتا المرور غير متطابقتين'
+                ? 'كلمتا المرور غير متطابقتين'.tr
                 : null,
           ),
           const SizedBox(height: AppSpacing.xl),
           PrimaryButton(
-            label: 'حفظ كلمة المرور',
+            label: 'حفظ كلمة المرور'.tr,
             onPressed: _resetPassword,
             isLoading: _status == _Status.working,
           ),

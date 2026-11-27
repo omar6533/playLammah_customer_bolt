@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -25,22 +26,22 @@ class BalanceChip extends StatelessWidget {
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          textDirection: TextDirection.rtl,
+          textDirection: AppLanguage.dir,
           children: [
             Text(
-              'رصيد ألعابك : $balance',
+              'رصيد ألعابك : {a}'.trf({'a': balance}),
               style: AppTextStyles.mediumRegular.copyWith(
                 color: empty ? AppColors.primaryRed : const Color(0xFF666666),
                 fontSize: fontSize,
                 fontWeight: empty ? FontWeight.w700 : FontWeight.w400,
               ),
-              textDirection: TextDirection.rtl,
+              textDirection: AppLanguage.dir,
             ),
             const SizedBox(width: 6),
             Icon(Icons.add_circle, size: fontSize + 4, color: AppColors.primaryRed),
             const SizedBox(width: 2),
             Text(
-              'اشحن',
+              'اشحن'.tr,
               style: AppTextStyles.mediumBold.copyWith(
                 color: AppColors.primaryRed,
                 fontSize: fontSize,

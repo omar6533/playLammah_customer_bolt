@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +40,7 @@ class GameOverScreen extends StatelessWidget {
               );
             }
             return Directionality(
-              textDirection: TextDirection.rtl,
+              textDirection: AppLanguage.dir,
               child: Column(
                 children: [
                   GameNavbar(
@@ -159,8 +160,8 @@ class _WinnerPanel extends StatelessWidget {
                 color: AppColors.primaryRed,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Text(
-                'كبير هاللمّه',
+              child: Text(
+                'كبير هاللمّه'.tr,
                 style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
@@ -194,7 +195,7 @@ class _WinnerPanel extends StatelessWidget {
               builder: (buttonContext) => ElevatedButton.icon(
                 onPressed: () => shareResult(buttonContext, shareText),
                 icon: const Icon(Icons.share_outlined, size: 16),
-                label: const Text('مشاركة النتيجة'),
+                label: Text('مشاركة النتيجة'.tr),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryRed,
                   foregroundColor: Colors.white,
@@ -209,7 +210,7 @@ class _WinnerPanel extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onHome,
               icon: const Icon(Icons.arrow_back, size: 14),
-              label: const Text('الرئيسية'),
+              label: Text('الرئيسية'.tr),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _kWinnerText,
                 side: const BorderSide(color: _kWinnerText),

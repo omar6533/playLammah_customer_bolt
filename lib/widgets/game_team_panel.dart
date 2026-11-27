@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../models/help_tool.dart';
 import '../theme/app_colors.dart';
@@ -115,15 +116,15 @@ class _TeamSection extends StatelessWidget {
             style: const TextStyle(
                 color: AppColors.primaryRed, fontWeight: FontWeight.w800)),
         content: Text(
-            'استخدام «${tool.label}» لفريق $name؟\nتُستخدم مرة وحدة فقط.',
+            'استخدام «{a}» لفريق {b}؟\nتُستخدم مرة وحدة فقط.'.trf({'a': tool.label, 'b': name}),
             textAlign: TextAlign.center),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('إلغاء')),
+              child: Text('إلغاء'.tr)),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('استخدام',
+            child: Text('استخدام'.tr,
                 style: TextStyle(color: AppColors.primaryRed)),
           ),
         ],
@@ -150,7 +151,7 @@ class _TeamSection extends StatelessWidget {
                   color: AppColors.primaryRed,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text('دوره الآن',
+                child: Text('دوره الآن'.tr,
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 9,
@@ -201,8 +202,8 @@ class _TeamSection extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            const Text(
-              'وسائل المساعدة',
+            Text(
+              'وسائل المساعدة'.tr,
               style: TextStyle(
                   color: Color(0xFF999999),
                   fontSize: 10,
@@ -210,7 +211,7 @@ class _TeamSection extends StatelessWidget {
             ),
             const SizedBox(height: 5),
             if (tools.isEmpty)
-              const Text('لم تُختر وسائل',
+              Text('لم تُختر وسائل'.tr,
                   style: TextStyle(color: Color(0xFFBBBBBB), fontSize: 10))
             else
               Wrap(
@@ -246,7 +247,7 @@ class _HelpToolChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: used ? '${tool.label} (مستخدمة)' : tool.label,
+      message: used ? '{a} (مستخدمة)'.trf({'a': tool.label}) : tool.label,
       child: GestureDetector(
         onTap: used ? null : onTap,
         child: Opacity(

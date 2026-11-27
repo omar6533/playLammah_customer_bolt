@@ -16,6 +16,7 @@ import 'routes/app_router.dart';
 import 'theme/app_theme.dart';
 import 'services/apple_iap_service.dart';
 import 'dart:async';
+import 'l10n/app_language.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +25,7 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
+  await AppLanguage.init();
   AppleIapService.instance.init();
 
   SystemChrome.setPreferredOrientations([
@@ -36,13 +38,43 @@ void main() async {
   runApp(const TriviaGameApp());
 }
 
-class TriviaGameApp extends StatelessWidget {
+class TriviaGameApp extends StatefulWidget {
   const TriviaGameApp({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    final appRouter = AppRouter();
+  State<TriviaGameApp> createState() => _TriviaGameAppState();
+}
 
+class _TriviaGameAppState extends State<TriviaGameApp> {
+  // Kept across rebuilds so switching language doesn't reset navigation.
+  final appRouter = AppRouter();
+
+  @override
+  void initState() {
+    super.initState();
+    AppLanguage.english.addListener(_onLanguageChanged);
+  }
+
+  @override
+  void dispose() {
+    AppLanguage.english.removeListener(_onLanguageChanged);
+    super.dispose();
+  }
+
+  /// Strings are translated at build time, so every widget has to rebuild.
+  void _onLanguageChanged() {
+    setState(() {});
+    void rebuild(Element el) {
+      el.markNeedsBuild();
+      el.visitChildren(rebuild);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) (context as Element).visitChildren(rebuild);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(

@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:trivia_game/widgets/lammah_logo.dart';
@@ -83,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               const SizedBox(height: 32),
               Text(
-                'لمة وتحدي',
+                'لمة وتحدي'.tr,
                 style: AppTextStyles.xlargeTvExtraBold.copyWith(
                   color: AppColors.white,
                   fontSize: 32,

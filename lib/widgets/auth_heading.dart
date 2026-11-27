@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -15,7 +16,7 @@ class AuthTitle extends StatelessWidget {
         color: AppColors.primaryRed,
         fontSize: 28,
       ),
-      textDirection: TextDirection.rtl,
+      textDirection: AppLanguage.dir,
     );
   }
 }
@@ -33,7 +34,7 @@ class AuthSubtitle extends StatelessWidget {
         color: Colors.grey[500],
         fontSize: 14,
       ),
-      textDirection: TextDirection.rtl,
+      textDirection: AppLanguage.dir,
     );
   }
 }

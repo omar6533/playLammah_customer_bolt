@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
 
   void _snack(String msg, {bool error = false}) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, textDirection: TextDirection.rtl),
+      content: Text(msg, textDirection: AppLanguage.dir),
       backgroundColor: error ? AppColors.error : AppColors.success,
     ));
   }
@@ -81,7 +82,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
     try {
       await AppService().sendEmailVerification();
       print('📧 Verification email sent');
-      _snack('تم إرسال رابط التفعيل مرة أخرى');
+      _snack('تم إرسال رابط التفعيل مرة أخرى'.tr);
       _startCooldown();
     } catch (e) {
       print('⚠️ Resend verification failed: $e');
@@ -106,13 +107,13 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is Authenticated) {
-            _snack('تم تفعيل حسابك بنجاح 🎉');
+            _snack('تم تفعيل حسابك بنجاح 🎉'.tr);
             context.router.replaceAll([const HomeRoute()]);
           } else if (state is Unauthenticated) {
             context.router.replaceAll([const HomeRoute()]);
           } else if (state is EmailVerificationRequired && _checking) {
             setState(() => _checking = false);
-            _snack('لم يتم تفعيل البريد بعد، اضغط على الرابط المرسل إلى بريدك', error: true);
+            _snack('لم يتم تفعيل البريد بعد، اضغط على الرابط المرسل إلى بريدك'.tr, error: true);
           }
         },
         builder: (context, state) {
@@ -143,17 +144,17 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                             ],
                           ),
                           child: Directionality(
-                            textDirection: TextDirection.rtl,
+                            textDirection: AppLanguage.dir,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 const Icon(Icons.mark_email_unread_outlined,
                                     size: 64, color: AppColors.primaryRed),
                                 const SizedBox(height: AppSpacing.md),
-                                const Center(child: AuthTitle('فعّل بريدك الإلكتروني')),
+                                Center(child: AuthTitle('فعّل بريدك الإلكتروني'.tr)),
                                 const SizedBox(height: AppSpacing.sm),
                                 Text(
-                                  justSent ? 'أرسلنا رابط التفعيل إلى' : 'حسابك غير مفعّل بعد. فعّل البريد',
+                                  justSent ? 'أرسلنا رابط التفعيل إلى'.tr : 'حسابك غير مفعّل بعد. فعّل البريد'.tr,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(color: Colors.grey.shade700, fontSize: 15),
                                 ),
@@ -171,14 +172,14 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                                 const SizedBox(height: AppSpacing.sm),
                                 Text(
                                   justSent
-                                      ? 'افتح البريد واضغط على الرابط لتفعيل حسابك. إذا ما وصلك، تأكد من مجلد الرسائل غير المرغوب فيها (Spam).'
-                                      : 'اضغط على «إعادة إرسال رابط التفعيل» وبعدها افتح بريدك واضغط على الرابط.',
+                                      ? 'افتح البريد واضغط على الرابط لتفعيل حسابك. إذا ما وصلك، تأكد من مجلد الرسائل غير المرغوب فيها (Spam).'.tr
+                                      : 'اضغط على «إعادة إرسال رابط التفعيل» وبعدها افتح بريدك واضغط على الرابط.'.tr,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(color: Colors.grey.shade600, fontSize: 13, height: 1.6),
                                 ),
                                 const SizedBox(height: AppSpacing.xl),
                                 PrimaryButton(
-                                  label: 'فعّلت بريدي',
+                                  label: 'فعّلت بريدي'.tr,
                                   onPressed: _check,
                                   isLoading: _checking,
                                 ),
@@ -186,11 +187,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                                 Center(
                                   child: _cooldown > 0
                                       ? Text(
-                                          'يمكنك إعادة الإرسال بعد $_cooldown ثانية',
+                                          'يمكنك إعادة الإرسال بعد {a} ثانية'.trf({'a': _cooldown}),
                                           style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                                         )
                                       : AppTextLink(
-                                          _resending ? 'جارٍ الإرسال...' : 'إعادة إرسال رابط التفعيل',
+                                          _resending ? 'جارٍ الإرسال...'.tr : 'إعادة إرسال رابط التفعيل'.tr,
                                           onTap: _resending ? () {} : _resend,
                                           fontWeight: FontWeight.w600,
                                           fontSize: 14,
@@ -199,7 +200,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen>
                                 const SizedBox(height: AppSpacing.lg),
                                 Center(
                                   child: AppTextLink(
-                                    'تسجيل الخروج',
+                                    'تسجيل الخروج'.tr,
                                     onTap: () => context.read<AuthBloc>().add(const LogoutEvent()),
                                     fontSize: 13,
                                   ),

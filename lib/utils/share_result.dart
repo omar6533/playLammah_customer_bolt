@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -13,9 +14,9 @@ String buildResultShareText({
   required int loserScore,
 }) {
   final headline = winnerScore == loserScore
-      ? '🤝 تعادل $winnerName و$loserName بنتيجة $winnerScore - $loserScore'
-      : '🏆 فاز فريق $winnerName على $loserName بنتيجة $winnerScore - $loserScore';
-  return '$headline في لمّه وتحدي!\nجرّبوها: ${AppConfig.siteUrl}';
+      ? '🤝 تعادل {a} و{b} بنتيجة {c} - {d}'.trf({'a': winnerName, 'b': loserName, 'c': winnerScore, 'd': loserScore})
+      : '🏆 فاز فريق {a} على {b} بنتيجة {c} - {d}'.trf({'a': winnerName, 'b': loserName, 'c': winnerScore, 'd': loserScore});
+  return '{a} في لمّه وتحدي!\nجرّبوها: {b}'.trf({'a': headline, 'b': AppConfig.siteUrl});
 }
 
 /// Opens the platform share sheet (iOS/Android, or Web Share API in the
@@ -43,16 +44,16 @@ Future<void> _showFallbackSheet(BuildContext context, String text) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (sheetContext) => Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: AppLanguage.dir,
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(bottom: 8),
-                child: Text('مشاركة النتيجة',
+                child: Text('مشاركة النتيجة'.tr,
                     style: TextStyle(
                         color: AppColors.primaryRed,
                         fontWeight: FontWeight.w800,
@@ -60,7 +61,7 @@ Future<void> _showFallbackSheet(BuildContext context, String text) {
               ),
               ListTile(
                 leading: const Icon(Icons.chat, color: Color(0xFF25D366)),
-                title: const Text('واتساب'),
+                title: Text('واتساب'.tr),
                 onTap: () {
                   Navigator.pop(sheetContext);
                   launchUrl(
@@ -72,13 +73,13 @@ Future<void> _showFallbackSheet(BuildContext context, String text) {
               ),
               ListTile(
                 leading: const Icon(Icons.copy, color: AppColors.primaryRed),
-                title: const Text('نسخ النتيجة'),
+                title: Text('نسخ النتيجة'.tr),
                 onTap: () async {
                   Navigator.pop(sheetContext);
                   await Clipboard.setData(ClipboardData(text: text));
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('تم نسخ النتيجة')),
+                      SnackBar(content: Text('تم نسخ النتيجة'.tr)),
                     );
                   }
                 },

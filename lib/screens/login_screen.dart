@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -53,13 +54,13 @@ class _LoginScreenState extends State<LoginScreen> {
     final email = await showDialog<String>(
       context: context,
       builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: AlertDialog(
-          title: const Text('استعادة كلمة المرور'),
+          title: Text('استعادة كلمة المرور'.tr),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('أدخل بريدك الإلكتروني وبنرسل لك رابط لتعيين كلمة مرور جديدة.'),
+              Text('أدخل بريدك الإلكتروني وبنرسل لك رابط لتعيين كلمة مرور جديدة.'.tr),
               const SizedBox(height: 12),
               TextField(
                 controller: emailController,
@@ -70,10 +71,10 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text('إلغاء'.tr)),
             TextButton(
               onPressed: () => Navigator.pop(ctx, emailController.text.trim()),
-              child: const Text('إرسال', style: TextStyle(color: AppColors.primaryRed)),
+              child: Text('إرسال'.tr, style: TextStyle(color: AppColors.primaryRed)),
             ),
           ],
         ),
@@ -84,8 +85,8 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await AppService().sendPasswordResetEmail(email);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('إذا كان البريد مسجلاً لدينا، فستصلك رسالة لإعادة تعيين كلمة المرور'),
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('إذا كان البريد مسجلاً لدينا، فستصلك رسالة لإعادة تعيين كلمة المرور'.tr),
         backgroundColor: AppColors.success,
       ));
     } catch (e) {
@@ -163,52 +164,52 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Form(
           key: _formKey,
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: AppLanguage.dir,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppTextLink(
-                  'العودة إلى الرئيسية',
+                  'العودة إلى الرئيسية'.tr,
                   onTap: () => context.router.replace(const HomeRoute()),
-                  trailingIcon: Icons.arrow_forward,
+                  trailingIcon: AppLanguage.isEnglish ? Icons.arrow_back : Icons.arrow_forward,
                 ),
                 const SizedBox(height: 12),
-                const AuthTitle('تسجيل الدخول'),
+                AuthTitle('تسجيل الدخول'.tr),
                 const SizedBox(height: 4),
-                const AuthSubtitle('سجّل دخولك وابدأ التحدي'),
+                AuthSubtitle('سجّل دخولك وابدأ التحدي'.tr),
                 const SizedBox(height: AppSpacing.xl),
                 AuthFormField(
-                  label: 'البريد الإلكتروني *',
-                  hint: 'يرجى إدخال البريد الإلكتروني',
+                  label: 'البريد الإلكتروني *'.tr,
+                  hint: 'يرجى إدخال البريد الإلكتروني'.tr,
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'الرجاء إدخال البريد الإلكتروني';
+                      return 'الرجاء إدخال البريد الإلكتروني'.tr;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 AuthFormField(
-                  label: 'كلمة المرور *',
-                  hint: 'يرجى إدخال كلمة المرور',
+                  label: 'كلمة المرور *'.tr,
+                  hint: 'يرجى إدخال كلمة المرور'.tr,
                   controller: _passwordController,
                   obscureText: _obscurePassword,
                   onToggleObscure: () =>
                       setState(() => _obscurePassword = !_obscurePassword),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'الرجاء إدخال كلمة المرور';
+                      return 'الرجاء إدخال كلمة المرور'.tr;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: 8),
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerStart,
                   child: AppTextLink(
-                    'نسيت كلمة المرور',
+                    'نسيت كلمة المرور'.tr,
                     onTap: _showForgotPassword,
                     underline: true,
                   ),
@@ -217,7 +218,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 BlocBuilder<AuthBloc, AuthState>(
                   builder: (context, state) {
                     return PrimaryButton(
-                      label: '← تسجيل الدخول',
+                      label: '← تسجيل الدخول'.tr,
                       onPressed: _handleLogin,
                       isLoading: state is AuthLoading,
                     );
@@ -226,7 +227,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: AppSpacing.lg),
                 Center(
                   child: AppTextLink(
-                    'إنشاء حساب جديد',
+                    'إنشاء حساب جديد'.tr,
                     onTap: () => context.router.push(const RegisterRoute()),
                     fontWeight: FontWeight.w600,
                     fontSize: 14,

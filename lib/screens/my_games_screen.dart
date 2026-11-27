@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
@@ -66,7 +67,7 @@ class _MyGamesScreenState extends State<MyGamesScreen> {
           Expanded(
             child: SingleChildScrollView(
               child: Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: AppLanguage.dir,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -100,7 +101,7 @@ class _MyGamesScreenState extends State<MyGamesScreen> {
         child: Padding(
           padding: const EdgeInsets.all(40),
           child: Text(
-            'حدث خطأ أثناء تحميل الألعاب',
+            'حدث خطأ أثناء تحميل الألعاب'.tr,
             style: const TextStyle(color: AppColors.primaryRed, fontSize: 16),
             textAlign: TextAlign.center,
           ),
@@ -120,7 +121,7 @@ class _PageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.fromLTRB(24, 20, 24, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -128,16 +129,16 @@ class _PageHeader extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('ألعابي', style: TextStyle(color: _kSubText, fontSize: 13)),
+              Text('ألعابي'.tr, style: TextStyle(color: _kSubText, fontSize: 13)),
               SizedBox(width: 4),
               Icon(Icons.chevron_left, color: _kSubText, size: 16),
               SizedBox(width: 4),
-              Text('الرئيسية', style: TextStyle(color: _kSubText, fontSize: 13)),
+              Text('الرئيسية'.tr, style: TextStyle(color: _kSubText, fontSize: 13)),
             ],
           ),
           SizedBox(height: 8),
           Text(
-            'ألعابي',
+            'ألعابي'.tr,
             style: TextStyle(
               color: AppColors.primaryRed,
               fontSize: 32,
@@ -178,8 +179,8 @@ class _EmptyState extends StatelessWidget {
         children: [
           const Icon(Icons.no_sim_outlined, size: 80, color: _kChipBorder),
           const SizedBox(height: 24),
-          const Text(
-            'لم يتم العثور على أي لعبة تم لعبها',
+          Text(
+            'لم يتم العثور على أي لعبة تم لعبها'.tr,
             style: TextStyle(
               color: AppColors.primaryRed,
               fontSize: 18,
@@ -188,8 +189,8 @@ class _EmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
-          const Text(
-            'لم تلعب أي لعبة بعد. ابدأ اللعب الآن.',
+          Text(
+            'لم تلعب أي لعبة بعد. ابدأ اللعب الآن.'.tr,
             style: TextStyle(color: _kSubText, fontSize: 14),
             textAlign: TextAlign.center,
           ),
@@ -266,11 +267,11 @@ class _GameCard extends StatelessWidget {
   }
 
   String _winnerLabel() {
-    if (game.status != 'completed') return 'جارية';
-    if (game.winner == 'draw') return 'تعادل';
-    if (game.winner == 'left') return 'فاز: ${game.leftTeamName}';
-    if (game.winner == 'right') return 'فاز: ${game.rightTeamName}';
-    return 'منتهية';
+    if (game.status != 'completed') return 'جارية'.tr;
+    if (game.winner == 'draw') return 'تعادل'.tr;
+    if (game.winner == 'left') return 'فاز: {a}'.trf({'a': game.leftTeamName});
+    if (game.winner == 'right') return 'فاز: {a}'.trf({'a': game.rightTeamName});
+    return 'منتهية'.tr;
   }
 
   Color _statusColor() {
@@ -364,7 +365,7 @@ class _GameCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    'مرات اللعب: ${game.playCount}',
+                    'مرات اللعب: {a}'.trf({'a': game.playCount}),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 11,
@@ -424,7 +425,7 @@ class _GameCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${game.selectedSubcategories.length} فئة',
+                  '{a} فئة'.trf({'a': game.selectedSubcategories.length}),
                   style: const TextStyle(color: _kSubText, fontSize: 12),
                   textAlign: TextAlign.end,
                 ),
@@ -491,12 +492,12 @@ class _BuyButton extends StatelessWidget {
         onPackageSelected: (package) {
           if (!context.mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('تم اختيار: ${package.title}')),
+            SnackBar(content: Text('تم اختيار: {a}'.trf({'a': package.title}))),
           );
         },
       ),
       icon: const Icon(Icons.arrow_back, size: 14),
-      label: const Text('إشتر لعبة جديدة'),
+      label: Text('إشتر لعبة جديدة'.tr),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryRed,
         foregroundColor: Colors.white,

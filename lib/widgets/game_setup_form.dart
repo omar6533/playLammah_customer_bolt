@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/game/game_bloc.dart';
@@ -72,15 +73,15 @@ class _GameSetupFormState extends State<GameSetupForm> {
 
     if (_gameNameController.text.trim().isEmpty) {
       firstInvalidKey = _gameNameKey;
-      message = 'يرجى إدخال اسم اللعبة';
+      message = 'يرجى إدخال اسم اللعبة'.tr;
     } else if (_rightTeamController.text.trim().isEmpty) {
       firstInvalidKey = _rightTeamKey;
-      message = 'يرجى إدخال اسم الفريق الأيمن';
+      message = 'يرجى إدخال اسم الفريق الأيمن'.tr;
     } else if (_leftTeamController.text.trim().isEmpty) {
       firstInvalidKey = _leftTeamKey;
-      message = 'يرجى إدخال اسم الفريق الأيسر';
+      message = 'يرجى إدخال اسم الفريق الأيسر'.tr;
     } else {
-      message = 'يرجى التحقق من البيانات المدخلة';
+      message = 'يرجى التحقق من البيانات المدخلة'.tr;
     }
 
     if (firstInvalidKey?.currentContext != null) {
@@ -107,7 +108,7 @@ class _GameSetupFormState extends State<GameSetupForm> {
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
-                textDirection: TextDirection.rtl,
+                textDirection: AppLanguage.dir,
               ),
             ),
           ],
@@ -135,8 +136,8 @@ class _GameSetupFormState extends State<GameSetupForm> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'إعداد اللعبة',
+            Text(
+              'إعداد اللعبة'.tr,
               style: TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.w800,
@@ -146,7 +147,7 @@ class _GameSetupFormState extends State<GameSetupForm> {
             ),
             const SizedBox(height: 6),
             Text(
-              'اكتبوا اسم اللعبة واسماء الفريقين واختاروا وسائل المساعدة',
+              'اكتبوا اسم اللعبة واسماء الفريقين واختاروا وسائل المساعدة'.tr,
               style: TextStyle(
                 color: const Color(0xFF888888),
                 fontSize: widget.isDesktop ? 14 : 12,
@@ -164,7 +165,7 @@ class _GameSetupFormState extends State<GameSetupForm> {
                   border: Border.all(color: const Color(0xFFFFD700)),
                 ),
                 child: Text(
-                  'اختر ${widget.selectedCount}/6 فئات لتفعيل إعداد اللعبة',
+                  'اختر {a}/6 فئات لتفعيل إعداد اللعبة'.trf({'a': widget.selectedCount}),
                   style: const TextStyle(
                     color: Color(0xFF856404),
                     fontSize: 13,
@@ -207,14 +208,14 @@ class _GameSetupFormState extends State<GameSetupForm> {
                             child: CircularProgressIndicator(
                                 color: Colors.white, strokeWidth: 2.5),
                           )
-                        : const Row(
+                        : Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(Icons.play_arrow_rounded,
                                   color: Colors.white, size: 24),
                               SizedBox(width: 10),
                               Text(
-                                'ابدأ اللعبة',
+                                'ابدأ اللعبة'.tr,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -266,7 +267,7 @@ class _GameSetupFormState extends State<GameSetupForm> {
     final bgColor = isRight
         ? const Color(0xFFFFF5F7)
         : const Color(0xFFEFF6FF);
-    final label = isRight ? 'الفريق الأيمن' : 'الفريق الأيسر';
+    final label = isRight ? 'الفريق الأيمن'.tr : 'الفريق الأيسر'.tr;
     final panelKey = isRight ? _rightTeamKey : _leftTeamKey;
 
     return KeyedSubtree(
@@ -304,20 +305,20 @@ class _GameNameField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       enabled: enabled,
-      textAlign: TextAlign.right,
-      textDirection: TextDirection.rtl,
+      textAlign: TextAlign.start,
+      textDirection: AppLanguage.dir,
       style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: Color(0xFF1A1A1A)),
       validator: (v) {
         if (!enabled) return null;
-        if (v == null || v.trim().isEmpty) return 'أدخل اسم اللعبة';
-        if (v.trim().length < 3) return 'الاسم 3 أحرف على الأقل';
+        if (v == null || v.trim().isEmpty) return 'أدخل اسم اللعبة'.tr;
+        if (v.trim().length < 3) return 'الاسم 3 أحرف على الأقل'.tr;
         return null;
       },
       decoration: InputDecoration(
-        hintText: 'اكتبوا اسم اللعبة',
+        hintText: 'اكتبوا اسم اللعبة'.tr,
         hintStyle:
             const TextStyle(color: Color(0xFFAAAAAA), fontSize: 15),
         suffixIcon: const Icon(Icons.edit_outlined,
@@ -378,7 +379,7 @@ class _TeamPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            textDirection: TextDirection.rtl,
+            textDirection: AppLanguage.dir,
             children: [
               Container(
                 padding: const EdgeInsets.all(7),
@@ -392,7 +393,7 @@ class _TeamPanel extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 label,
-                textDirection: TextDirection.rtl,
+                textDirection: AppLanguage.dir,
                 style: TextStyle(
                   color: accentColor,
                   fontSize: 20,
@@ -405,20 +406,20 @@ class _TeamPanel extends StatelessWidget {
           TextFormField(
             controller: controller,
             enabled: enabled,
-            textAlign: TextAlign.right,
-            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.start,
+            textDirection: AppLanguage.dir,
             style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF1A1A1A)),
             validator: (v) {
               if (!enabled) return null;
-              if (v == null || v.trim().isEmpty) return 'أدخل اسم الفريق';
-              if (v.trim().length < 2) return 'حرفين على الأقل';
+              if (v == null || v.trim().isEmpty) return 'أدخل اسم الفريق'.tr;
+              if (v.trim().length < 2) return 'حرفين على الأقل'.tr;
               return null;
             },
             decoration: InputDecoration(
-              hintText: 'اسم الفريق',
+              hintText: 'اسم الفريق'.tr,
               hintStyle: const TextStyle(
                   color: Color(0xFFAAAAAA), fontSize: 14),
               filled: true,
@@ -445,8 +446,8 @@ class _TeamPanel extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
-            'اختر ${teamTools.length}/3 وسائل مساعدة',
-            textDirection: TextDirection.rtl,
+            'اختر {a}/3 وسائل مساعدة'.trf({'a': teamTools.length}),
+            textDirection: AppLanguage.dir,
             style: TextStyle(
               color: accentColor,
               fontSize: 13,
@@ -550,7 +551,7 @@ class _ToolCard extends StatelessWidget {
                   child: Center(
                     child: Text(
                       label,
-                      textDirection: TextDirection.rtl,
+                      textDirection: AppLanguage.dir,
                       style: TextStyle(
                         color:
                             isSelected ? Colors.white : accentColor,

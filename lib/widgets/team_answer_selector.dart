@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -42,8 +43,8 @@ class TeamAnswerSelector extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Spacer(),
-          const Text(
-            'من اللي جاوب؟',
+          Text(
+            'من اللي جاوب؟'.tr,
             style: TextStyle(
               color: AppColors.primaryRed,
               fontWeight: FontWeight.w800,
@@ -131,8 +132,8 @@ class _NobodyButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: const Color(0xFFCCCCCC)),
         ),
-        child: const Text(
-          'ولا أحد',
+        child: Text(
+          'ولا أحد'.tr,
           style: TextStyle(
             color: Color(0xFF555555),
             fontWeight: FontWeight.w600,

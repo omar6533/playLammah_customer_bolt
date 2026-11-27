@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -35,7 +36,7 @@ class AppTextLink extends StatelessWidget {
         decoration: underline ? TextDecoration.underline : null,
         decorationColor: underline ? AppColors.primaryRed : null,
       ),
-      textDirection: TextDirection.rtl,
+      textDirection: AppLanguage.dir,
     );
 
     final child = trailingIcon != null

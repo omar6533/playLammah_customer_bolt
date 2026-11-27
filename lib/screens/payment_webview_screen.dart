@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -90,8 +91,8 @@ class _PaymentWebviewScreenState extends State<PaymentWebviewScreen> {
 
       if (mounted && !_isDisposed && _messenger != null) {
         _messenger!.showSnackBar(
-          const SnackBar(
-            content: Text('تم فتح صفحة الدفع في نافذة جديدة'),
+          SnackBar(
+            content: Text('تم فتح صفحة الدفع في نافذة جديدة'.tr),
             duration: Duration(seconds: 3),
           ),
         );
@@ -401,7 +402,7 @@ class _PaymentWebviewScreenState extends State<PaymentWebviewScreen> {
         backgroundColor: AppColors.white,
         appBar: AppBar(
           title: Text(
-            'إتمام الدفع',
+            'إتمام الدفع'.tr,
             style: AppTextStyles.largeTvBold.copyWith(color: AppColors.white),
           ),
           backgroundColor: AppColors.primaryRed,
@@ -414,13 +415,13 @@ class _PaymentWebviewScreenState extends State<PaymentWebviewScreen> {
               const CircularProgressIndicator(color: AppColors.primaryRed),
               const SizedBox(height: 24),
               Text(
-                'جاري فتح صفحة الدفع...',
+                'جاري فتح صفحة الدفع...'.tr,
                 style: AppTextStyles.bodyBold,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
               Text(
-                'يرجى إكمال عملية الدفع في النافذة الجديدة',
+                'يرجى إكمال عملية الدفع في النافذة الجديدة'.tr,
                 style: AppTextStyles.bodyMedium,
                 textAlign: TextAlign.center,
               ),
@@ -434,7 +435,7 @@ class _PaymentWebviewScreenState extends State<PaymentWebviewScreen> {
       backgroundColor: AppColors.white,
       appBar: AppBar(
         title: Text(
-          'إتمام الدفع',
+          'إتمام الدفع'.tr,
           style: AppTextStyles.largeTvBold.copyWith(color: AppColors.white),
         ),
         backgroundColor: AppColors.primaryRed,
@@ -470,12 +471,12 @@ class _PaymentWebviewScreenState extends State<PaymentWebviewScreen> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('إلغاء الدفع'),
-        content: const Text('هل أنت متأكد من إلغاء عملية الدفع؟'),
+        title: Text('إلغاء الدفع'.tr),
+        content: Text('هل أنت متأكد من إلغاء عملية الدفع؟'.tr),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('لا'),
+            child: Text('لا'.tr),
           ),
           TextButton(
             onPressed: () {
@@ -486,7 +487,7 @@ class _PaymentWebviewScreenState extends State<PaymentWebviewScreen> {
                 _router!.replace(const HomeRoute());
               }
             },
-            child: const Text('نعم، العودة للوحة التحكم'),
+            child: Text('نعم، العودة للوحة التحكم'.tr),
           ),
         ],
       ),

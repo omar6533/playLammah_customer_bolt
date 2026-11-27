@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -81,7 +82,7 @@ class PurchaseDialog {
                       children: [
                         const SizedBox(width: 40),
                         Text(
-                          'إنشاء لعبة',
+                          'إنشاء لعبة'.tr,
                           style: AppTextStyles.extraLargeTvBold.copyWith(
                             color: AppColors.white,
                             fontSize: 24,
@@ -145,8 +146,8 @@ class PurchaseDialog {
     if (authState is! Authenticated) {
       CustomErrorDialog.show(
         context: dialogContext,
-        title: 'خطأ في البيانات',
-        message: 'يرجى تسجيل الدخول أولاً',
+        title: 'خطأ في البيانات'.tr,
+        message: 'يرجى تسجيل الدخول أولاً'.tr,
       );
       return;
     }
@@ -184,7 +185,7 @@ class PurchaseDialog {
         if (dialogContext.mounted) {
           CustomErrorDialog.show(
             context: dialogContext,
-            title: 'عذراً، حدث خطأ',
+            title: 'عذراً، حدث خطأ'.tr,
             message: message,
           );
         }
@@ -208,8 +209,8 @@ class PurchaseDialog {
       if (dialogContext.mounted) {
         CustomErrorDialog.show(
           context: dialogContext,
-          title: 'خطأ في الدفع',
-          message: 'مفتاح API غير متوفر',
+          title: 'خطأ في الدفع'.tr,
+          message: 'مفتاح API غير متوفر'.tr,
         );
       }
       return false;
@@ -219,8 +220,8 @@ class PurchaseDialog {
       if (dialogContext.mounted) {
         CustomErrorDialog.show(
           context: dialogContext,
-          title: 'خطأ في البيانات',
-          message: 'خطأ في بيانات المستخدم',
+          title: 'خطأ في البيانات'.tr,
+          message: 'خطأ في بيانات المستخدم'.tr,
         );
       }
       return false;
@@ -290,10 +291,10 @@ class PurchaseDialog {
       if (dialogContext.mounted) {
         CustomErrorDialog.show(
           context: dialogContext,
-          title: 'عذراً، حدث خطأ',
+          title: 'عذراً، حدث خطأ'.tr,
           message: e is PromoCodeException
               ? e.message
-              : 'لم نتمكن من إتمام عملية الدفع، يرجى المحاولة مرة أخرى لاحقاً',
+              : 'لم نتمكن من إتمام عملية الدفع، يرجى المحاولة مرة أخرى لاحقاً'.tr,
         );
       }
       return false;
@@ -349,7 +350,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
     } on PromoCodeException catch (e) {
       if (mounted) setState(() => _promoError = e.message);
     } catch (_) {
-      if (mounted) setState(() => _promoError = 'تعذر التحقق من الرمز، حاول مرة أخرى');
+      if (mounted) setState(() => _promoError = 'تعذر التحقق من الرمز، حاول مرة أخرى'.tr);
     } finally {
       if (mounted) setState(() => _checkingPromo = false);
     }
@@ -371,7 +372,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'لعبة جماعية تفاعلية يختار فيها معرفتكم و ثقافتكم',
+            'لعبة جماعية تفاعلية يختار فيها معرفتكم و ثقافتكم'.tr,
             style: AppTextStyles.largeTvBold.copyWith(
               color: const Color(0xFF333333),
               fontSize: 16,
@@ -388,7 +389,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
             child: Column(
               children: [
                 Text(
-                  'لإنشاء لعبة جديدة اضغط على ( لعبة جديدة )',
+                  'لإنشاء لعبة جديدة اضغط على ( لعبة جديدة )'.tr,
                   style: AppTextStyles.mediumRegular.copyWith(
                     color: const Color(0xFF666666),
                     fontSize: 13,
@@ -397,7 +398,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'و لاسترجاع الألعاب السابقة، اضغط على ( ألعابي )',
+                  'و لاسترجاع الألعاب السابقة، اضغط على ( ألعابي )'.tr,
                   style: AppTextStyles.mediumRegular.copyWith(
                     color: const Color(0xFF666666),
                     fontSize: 13,
@@ -424,16 +425,16 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
               }
               if (snap.hasError) {
                 return _buildMessage(
-                  'تعذر تحميل الباقات',
+                  'تعذر تحميل الباقات'.tr,
                   action: TextButton(
                     onPressed: () => setState(() => _packages = _loadPackages()),
-                    child: const Text('إعادة المحاولة'),
+                    child: Text('إعادة المحاولة'.tr),
                   ),
                 );
               }
               final packages = snap.data ?? [];
               if (packages.isEmpty) {
-                return _buildMessage('لا توجد باقات متاحة حالياً');
+                return _buildMessage('لا توجد باقات متاحة حالياً'.tr);
               }
               return Column(
                 children: packages
@@ -479,7 +480,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'تم تطبيق رمز ${_promo!.code} — خصم ${_promo!.discountPercent}%',
+                'تم تطبيق رمز {a} — خصم {b}%'.trf({'a': _promo!.code, 'b': _promo!.discountPercent}),
                 style: AppTextStyles.mediumRegular.copyWith(
                   color: const Color(0xFF2E7D32),
                   fontSize: 14,
@@ -489,7 +490,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
             ),
             TextButton(
               onPressed: _removePromo,
-              child: const Text('إزالة', style: TextStyle(color: Color(0xFF2E7D32))),
+              child: Text('إزالة'.tr, style: TextStyle(color: Color(0xFF2E7D32))),
             ),
           ],
         ),
@@ -509,7 +510,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
                 onSubmitted: (_) => _applyPromo(),
                 style: const TextStyle(fontSize: 16),
                 decoration: InputDecoration(
-                  hintText: 'رمز الخصم',
+                  hintText: 'رمز الخصم'.tr,
                   hintStyle: const TextStyle(fontSize: 15, color: Color(0xFF999999)),
                   prefixIcon: const Icon(Icons.local_offer_outlined, color: AppColors.primaryRed),
                   isDense: true,
@@ -540,7 +541,7 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
                         height: 18,
                         child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
                       )
-                    : const Text('تطبيق'),
+                    : Text('تطبيق'.tr),
               ),
             ),
           ],

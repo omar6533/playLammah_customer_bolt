@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -35,14 +36,14 @@ class AuthFormField extends StatelessWidget {
             color: AppColors.darkGray,
             fontSize: 14,
           ),
-          textDirection: TextDirection.rtl,
+          textDirection: AppLanguage.dir,
         ),
         const SizedBox(height: 6),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           obscureText: obscureText,
-          textDirection: TextDirection.rtl,
+          textDirection: AppLanguage.dir,
           decoration: _decoration(),
           validator: validator,
         ),

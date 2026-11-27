@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../models/question.dart';
 import '../services/app_service.dart';
@@ -24,8 +25,8 @@ Future<void> showQuestionReportDialog(
   );
   if (sent == true && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('شكراً! وصلتنا ملاحظتك', textDirection: TextDirection.rtl),
+      SnackBar(
+        content: Text('شكراً! وصلتنا ملاحظتك'.tr, textDirection: AppLanguage.dir),
         backgroundColor: AppColors.primaryRed,
       ),
     );
@@ -56,7 +57,7 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
 
   Future<void> _send() async {
     if (_reason == null) {
-      setState(() => _error = 'اختر نوع الملاحظة');
+      setState(() => _error = 'اختر نوع الملاحظة'.tr);
       return;
     }
     setState(() {
@@ -78,7 +79,7 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
       if (mounted) {
         setState(() {
           _sending = false;
-          _error = 'تعذر إرسال الملاحظة، حاول مرة ثانية';
+          _error = 'تعذر إرسال الملاحظة، حاول مرة ثانية'.tr;
         });
       }
     }
@@ -87,10 +88,10 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: AppLanguage.dir,
       child: AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('ملاحظة على السؤال',
+        title: Text('ملاحظة على السؤال'.tr,
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: AppColors.primaryRed, fontWeight: FontWeight.w800)),
@@ -107,7 +108,7 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
                   children: [
                     for (final reason in _kReasons)
                       ChoiceChip(
-                        label: Text(reason),
+                        label: Text(reason.tr),
                         selected: _reason == reason,
                         selectedColor:
                             AppColors.primaryRed.withValues(alpha: 0.15),
@@ -127,7 +128,7 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
                   maxLines: 3,
                   maxLength: 500,
                   decoration: InputDecoration(
-                    hintText: 'اكتب التفاصيل (اختياري)',
+                    hintText: 'اكتب التفاصيل (اختياري)'.tr,
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12)),
                   ),
@@ -143,7 +144,7 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
         actions: [
           TextButton(
             onPressed: _sending ? null : () => Navigator.pop(context, false),
-            child: const Text('إلغاء'),
+            child: Text('إلغاء'.tr),
           ),
           FilledButton(
             onPressed: _sending ? null : _send,
@@ -155,7 +156,7 @@ class _QuestionReportDialogState extends State<_QuestionReportDialog> {
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white),
                   )
-                : const Text('إرسال'),
+                : Text('إرسال'.tr),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -5,30 +6,30 @@ import '../theme/app_text_styles.dart';
 class _FaqItem {
   final String question;
   final String answer;
-  const _FaqItem(this.question, this.answer);
+  _FaqItem(this.question, this.answer);
 }
 
 class HomeFaqSection extends StatefulWidget {
   final bool isDesktop;
 
-  const HomeFaqSection({super.key, required this.isDesktop});
+  HomeFaqSection({super.key, required this.isDesktop});
 
   @override
   State<HomeFaqSection> createState() => _HomeFaqSectionState();
 }
 
 class _HomeFaqSectionState extends State<HomeFaqSection> {
-  static const _faqs = [
-    _FaqItem('كيف يمكنني إنشاء لعبة؟',
-        'أنشئ حساب جديد في اللعبة وبعدها اضغط على إنشاء لعبة ، قسّم المتواجدين إلى فريقين متساويين ، لكل فريق يختار ٣ فئات ، اختار اسم لكل فريق وبعدها ابدأ اللعبة .'),
-    _FaqItem('كم عدد اللاعبين المطلوبين؟',
-        'الحد الأدنى شخصين والحد الأقصى غير محدود، المهم تقدرون تقسمون على فريقين.'),
-    _FaqItem('ما هي وسائل المساعدة؟',
-        'هي أدوات تساعدكم أثناء اللعبة مثل الصمت حكمة وجاوب جوابين وانكبهم ونأخذ مكالمة.'),
-    _FaqItem('كيف يتم احتساب النقاط؟',
-        'كل إجابة صحيحة تجيب نقطة لفريقك وتخصم نقطة من الفريق المنافس عند استخدام بعض الوسائل.'),
-    _FaqItem('هل يمكنني اللعب من أي مكان؟',
-        'نعم، يمكنكم اللعب من أي مكان عبر الجوال أو الكمبيوتر.'),
+  static List<_FaqItem> get _faqs => [
+    _FaqItem('كيف يمكنني إنشاء لعبة؟'.tr,
+        'أنشئ حساب جديد في اللعبة وبعدها اضغط على إنشاء لعبة ، قسّم المتواجدين إلى فريقين متساويين ، لكل فريق يختار ٣ فئات ، اختار اسم لكل فريق وبعدها ابدأ اللعبة .'.tr),
+    _FaqItem('كم عدد اللاعبين المطلوبين؟'.tr,
+        'الحد الأدنى شخصين والحد الأقصى غير محدود، المهم تقدرون تقسمون على فريقين.'.tr),
+    _FaqItem('ما هي وسائل المساعدة؟'.tr,
+        'هي أدوات تساعدكم أثناء اللعبة مثل الصمت حكمة وجاوب جوابين وانكبهم ونأخذ مكالمة.'.tr),
+    _FaqItem('كيف يتم احتساب النقاط؟'.tr,
+        'كل إجابة صحيحة تجيب نقطة لفريقك وتخصم نقطة من الفريق المنافس عند استخدام بعض الوسائل.'.tr),
+    _FaqItem('هل يمكنني اللعب من أي مكان؟'.tr,
+        'نعم، يمكنكم اللعب من أي مكان عبر الجوال أو الكمبيوتر.'.tr),
   ];
 
   int _openIndex = 0;
@@ -42,11 +43,11 @@ class _HomeFaqSectionState extends State<HomeFaqSection> {
         vertical: widget.isDesktop ? 56 : 40,
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: Column(
           children: [
             Text(
-              'الأسئلة الشائعة',
+              'الأسئلة الشائعة'.tr,
               style: AppTextStyles.xlargeTvExtraBold
                   .copyWith(color: AppColors.primaryRed, fontSize: 28),
             ),
@@ -100,7 +101,7 @@ class _HomeFaqSectionState extends State<HomeFaqSection> {
                       color: AppColors.primaryRed,
                       fontSize: 15,
                     ),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -123,7 +124,7 @@ class _HomeFaqSectionState extends State<HomeFaqSection> {
                   fontSize: 14,
                   height: 1.6,
                 ),
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
               ),
             ],
           ],

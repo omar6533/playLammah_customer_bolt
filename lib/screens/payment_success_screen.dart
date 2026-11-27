@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
@@ -54,7 +55,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xxl),
                   Text(
-                    'تمت العملية بنجاح!',
+                    'تمت العملية بنجاح!'.tr,
                     style: AppTextStyles.extraLargeTvBold.copyWith(
                       color: AppColors.white,
                       fontSize: 48,
@@ -63,7 +64,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
-                    'تم إضافة ${gamesCount ?? 0} ألعاب إلى حسابك',
+                    'تم إضافة {a} ألعاب إلى حسابك'.trf({'a': gamesCount ?? 0}),
                     style: AppTextStyles.largeTv.copyWith(
                       color: AppColors.white,
                       fontSize: 24,
@@ -73,7 +74,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                   if (invoiceId != null) ...[
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'رقم الفاتورة: $invoiceId',
+                      'رقم الفاتورة: {a}'.trf({'a': invoiceId}),
                       style: AppTextStyles.mediumRegular.copyWith(
                         color: AppColors.white.withOpacity(0.8),
                         fontSize: 16,
@@ -99,7 +100,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                       elevation: 4,
                     ),
                     child: Text(
-                      'العودة للصفحة الرئيسية',
+                      'العودة للصفحة الرئيسية'.tr,
                       style: AppTextStyles.largeTvBold.copyWith(
                         color: AppColors.primaryRed,
                         fontSize: 24,
@@ -112,7 +113,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                       context.router.push(const CategorySelectionRoute());
                     },
                     child: Text(
-                      'ابدأ لعبة جديدة',
+                      'ابدأ لعبة جديدة'.tr,
                       style: AppTextStyles.largeTv.copyWith(
                         color: AppColors.white,
                         fontSize: 20,

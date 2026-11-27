@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -31,31 +32,31 @@ class HomeStepsSection extends StatelessWidget {
             bottom: isDesktop ? 72 : 56,
           ),
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: AppLanguage.dir,
             child: isDesktop
                 ? Row(
                     children: [
                       Expanded(
                           child: _stepCard(
-                              '1', 'نختار فئات الأسئلة', _CardStyle.wine)),
+                              '1', 'نختار فئات الأسئلة'.tr, _CardStyle.wine)),
                       const SizedBox(width: 16),
                       Expanded(
-                          child: _stepCard('2', 'نحدد الفريقين ووسائل المساعدة',
+                          child: _stepCard('2', 'نحدد الفريقين ووسائل المساعدة'.tr,
                               _CardStyle.red)),
                       const SizedBox(width: 16),
                       Expanded(
                           child:
-                              _stepCard('3', 'نبدأ التحدي', _CardStyle.light)),
+                              _stepCard('3', 'نبدأ التحدي'.tr, _CardStyle.light)),
                     ],
                   )
                 : Column(
                     children: [
-                      _stepCard('1', 'نختار فئات الأسئلة', _CardStyle.wine),
+                      _stepCard('1', 'نختار فئات الأسئلة'.tr, _CardStyle.wine),
                       const SizedBox(height: 12),
                       _stepCard(
-                          '2', 'نحدد الفريقين ووسائل المساعدة', _CardStyle.red),
+                          '2', 'نحدد الفريقين ووسائل المساعدة'.tr, _CardStyle.red),
                       const SizedBox(height: 12),
-                      _stepCard('3', 'نبدأ التحدي', _CardStyle.light),
+                      _stepCard('3', 'نبدأ التحدي'.tr, _CardStyle.light),
                     ],
                   ),
           ),
@@ -106,7 +107,7 @@ class HomeStepsSection extends StatelessWidget {
           const SizedBox(height: 8),
           Text(label,
               style: AppTextStyles.mediumBold.copyWith(color: fg, fontSize: 18),
-              textAlign: TextAlign.right),
+              textAlign: TextAlign.start),
         ],
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +52,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('إعداد اللعبة', style: AppTextStyles.largeTvBold),
+        title: Text('إعداد اللعبة'.tr, style: AppTextStyles.largeTvBold),
         backgroundColor: AppColors.primaryRed,
         foregroundColor: AppColors.white,
       ),
@@ -149,13 +150,13 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
           ),
           SizedBox(height: AppSpacing.sm),
           Text(
-            'أدخل تفاصيل اللعبة',
+            'أدخل تفاصيل اللعبة'.tr,
             style: AppTextStyles.largeTvBold,
             textAlign: TextAlign.center,
           ),
           SizedBox(height: AppSpacing.xs),
           Text(
-            'عدد الفئات المختارة: ${widget.selectedSubcategories.length}',
+            'عدد الفئات المختارة: {a}'.trf({'a': widget.selectedSubcategories.length}),
             style: AppTextStyles.mediumRegular.copyWith(
               color: AppColors.darkGray,
             ),
@@ -172,16 +173,16 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'اسم اللعبة',
+          'اسم اللعبة'.tr,
           style: AppTextStyles.largeTvBold,
         ),
         SizedBox(height: AppSpacing.sm),
         TextFormField(
           controller: _gameNameController,
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
           style: AppTextStyles.mediumRegular,
           decoration: InputDecoration(
-            hintText: 'مثال: مباراة الأصدقاء',
+            hintText: 'مثال: مباراة الأصدقاء'.tr,
             hintStyle: AppTextStyles.mediumRegular.copyWith(
               color: AppColors.darkGray.withOpacity(0.5),
             ),
@@ -204,10 +205,10 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
           ),
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return 'الرجاء إدخال اسم اللعبة';
+              return 'الرجاء إدخال اسم اللعبة'.tr;
             }
             if (value.trim().length < 3) {
-              return 'يجب أن يكون الاسم 3 أحرف على الأقل';
+              return 'يجب أن يكون الاسم 3 أحرف على الأقل'.tr;
             }
             return null;
           },
@@ -221,7 +222,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'الفرق المتنافسة',
+          'الفرق المتنافسة'.tr,
           style: AppTextStyles.largeTvBold,
         ),
         SizedBox(height: AppSpacing.md),
@@ -263,7 +264,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
               ),
               SizedBox(width: AppSpacing.sm),
               Text(
-                'الفريق الأيسر',
+                'الفريق الأيسر'.tr,
                 style: AppTextStyles.mediumBold.copyWith(
                   color: AppColors.primaryRed,
                 ),
@@ -273,10 +274,10 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
           SizedBox(height: AppSpacing.sm),
           TextFormField(
             controller: _leftTeamController,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: AppTextStyles.mediumRegular,
             decoration: InputDecoration(
-              hintText: 'اسم الفريق الأيسر',
+              hintText: 'اسم الفريق الأيسر'.tr,
               hintStyle: AppTextStyles.mediumRegular.copyWith(
                 color: AppColors.darkGray.withOpacity(0.5),
               ),
@@ -290,10 +291,10 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'الرجاء إدخال اسم الفريق';
+                return 'الرجاء إدخال اسم الفريق'.tr;
               }
               if (value.trim().length < 2) {
-                return 'يجب أن يكون الاسم حرفين على الأقل';
+                return 'يجب أن يكون الاسم حرفين على الأقل'.tr;
               }
               return null;
             },
@@ -334,7 +335,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
               ),
               SizedBox(width: AppSpacing.sm),
               Text(
-                'الفريق الأيمن',
+                'الفريق الأيمن'.tr,
                 style: AppTextStyles.mediumBold.copyWith(
                   color: AppColors.primaryYellow,
                 ),
@@ -344,10 +345,10 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
           SizedBox(height: AppSpacing.sm),
           TextFormField(
             controller: _rightTeamController,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: AppTextStyles.mediumRegular,
             decoration: InputDecoration(
-              hintText: 'اسم الفريق الأيمن',
+              hintText: 'اسم الفريق الأيمن'.tr,
               hintStyle: AppTextStyles.mediumRegular.copyWith(
                 color: AppColors.darkGray.withOpacity(0.5),
               ),
@@ -361,10 +362,10 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'الرجاء إدخال اسم الفريق';
+                return 'الرجاء إدخال اسم الفريق'.tr;
               }
               if (value.trim().length < 2) {
-                return 'يجب أن يكون الاسم حرفين على الأقل';
+                return 'يجب أن يكون الاسم حرفين على الأقل'.tr;
               }
               return null;
             },
@@ -378,7 +379,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
     final isLoading = state is GameLoading;
 
     return PrimaryButton(
-      text: isLoading ? 'جاري الإنشاء...' : 'ابدأ اللعبة',
+      text: isLoading ? 'جاري الإنشاء...'.tr : 'ابدأ اللعبة'.tr,
       onPressed: isLoading ? null : _startGame,
       icon: isLoading ? null : Icons.play_arrow,
     );
@@ -406,15 +407,15 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
 
     if (_gameNameController.text.trim().isEmpty) {
       firstInvalidKey = _gameNameKey;
-      missingFieldMessage = 'يرجى إدخال اسم اللعبة';
+      missingFieldMessage = 'يرجى إدخال اسم اللعبة'.tr;
     } else if (_leftTeamController.text.trim().isEmpty) {
       firstInvalidKey = _leftTeamKey;
-      missingFieldMessage = 'يرجى إدخال اسم الفريق الأيسر';
+      missingFieldMessage = 'يرجى إدخال اسم الفريق الأيسر'.tr;
     } else if (_rightTeamController.text.trim().isEmpty) {
       firstInvalidKey = _rightTeamKey;
-      missingFieldMessage = 'يرجى إدخال اسم الفريق الأيمن';
+      missingFieldMessage = 'يرجى إدخال اسم الفريق الأيمن'.tr;
     } else {
-      missingFieldMessage = 'يرجى التحقق من البيانات المدخلة';
+      missingFieldMessage = 'يرجى التحقق من البيانات المدخلة'.tr;
     }
 
     if (firstInvalidKey?.currentContext != null) {
@@ -441,7 +442,7 @@ class _GameSetupScreenState extends State<GameSetupScreen> {
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
                 ),
-                textDirection: TextDirection.rtl,
+                textDirection: AppLanguage.dir,
               ),
             ),
           ],

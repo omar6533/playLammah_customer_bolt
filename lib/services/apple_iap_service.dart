@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -64,7 +65,7 @@ class AppleIapService {
     final started = await InAppPurchase.instance.buyConsumable(
       purchaseParam: PurchaseParam(productDetails: product),
     );
-    if (!started) _events.add(const ApplePurchaseFailed('تعذر بدء عملية الشراء'));
+    if (!started) _events.add(ApplePurchaseFailed('تعذر بدء عملية الشراء'.tr));
   }
 
   Future<void> _handle(PurchaseDetails purchase) async {
@@ -78,7 +79,7 @@ class AppleIapService {
         }
         return;
       case PurchaseStatus.error:
-        _events.add(ApplePurchaseFailed(purchase.error?.message ?? 'فشلت عملية الشراء'));
+        _events.add(ApplePurchaseFailed(purchase.error?.message ?? 'فشلت عملية الشراء'.tr));
         if (purchase.pendingCompletePurchase) {
           await InAppPurchase.instance.completePurchase(purchase);
         }
@@ -102,8 +103,8 @@ class AppleIapService {
       _events.add(ApplePurchaseSucceeded(purchase.purchaseID ?? '', games));
     } catch (e) {
       debugPrint('⚠️ Redeeming Apple purchase failed: $e');
-      _events.add(const ApplePurchaseFailed(
-          'تم الدفع لكن تعذر إضافة الألعاب حالياً، سيتم إضافتها تلقائياً عند فتح التطبيق مرة أخرى'));
+      _events.add(ApplePurchaseFailed(
+          'تم الدفع لكن تعذر إضافة الألعاب حالياً، سيتم إضافتها تلقائياً عند فتح التطبيق مرة أخرى'.tr));
     }
   }
 }

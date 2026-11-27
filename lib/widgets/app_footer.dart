@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,7 +27,7 @@ class AppFooter extends StatelessWidget {
         border: Border(top: BorderSide(color: Color(0xFFEEEEEE))),
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

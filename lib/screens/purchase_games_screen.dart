@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
@@ -36,22 +37,22 @@ class _PurchaseGamesScreenState extends State<PurchaseGamesScreen> {
   List<GamePackage> _getPackages() {
     return [
       GamePackage(
-        title: '10 ألعاب',
+        title: '10 ألعاب'.tr,
         price: 'SAR 230',
         color: AppColors.primaryRed,
       ),
       GamePackage(
-        title: '5 العاب',
+        title: '5 العاب'.tr,
         price: 'SAR 122',
         color: const Color(0xFF9C27B0),
       ),
       GamePackage(
-        title: '2 لعاب',
+        title: '2 لعاب'.tr,
         price: 'SAR 55',
         color: const Color(0xFF4CAF50),
       ),
       GamePackage(
-        title: '1 لعاب',
+        title: '1 لعاب'.tr,
         price: 'SAR 30',
         color: const Color(0xFFE91E63),
       ),
@@ -88,7 +89,7 @@ class _PurchaseGamesScreenState extends State<PurchaseGamesScreen> {
                   children: [
                     const SizedBox(width: 40),
                     Text(
-                      'إنشاء لعبة',
+                      'إنشاء لعبة'.tr,
                       style: AppTextStyles.extraLargeTvBold.copyWith(
                         color: AppColors.white,
                         fontSize: 28,
@@ -110,7 +111,7 @@ class _PurchaseGamesScreenState extends State<PurchaseGamesScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'لعبة جماعية تفاعلية يختار فيها معرفتكم و ثقافتكم',
+                      'لعبة جماعية تفاعلية يختار فيها معرفتكم و ثقافتكم'.tr,
                       style: AppTextStyles.largeTvBold.copyWith(
                         color: const Color(0xFF333333),
                         fontSize: 18,
@@ -127,7 +128,7 @@ class _PurchaseGamesScreenState extends State<PurchaseGamesScreen> {
                       child: Column(
                         children: [
                           Text(
-                            'لإنشاء لعبة جديدة اضغط على ( لعبة جديدة )',
+                            'لإنشاء لعبة جديدة اضغط على ( لعبة جديدة )'.tr,
                             style: AppTextStyles.mediumRegular.copyWith(
                               color: const Color(0xFF666666),
                               fontSize: 14,
@@ -136,7 +137,7 @@ class _PurchaseGamesScreenState extends State<PurchaseGamesScreen> {
                           ),
                           SizedBox(height: AppSpacing.xs),
                           Text(
-                            'و لاسترجاع الألعاب السابقة، اضغط على ( ألعابي )',
+                            'و لاسترجاع الألعاب السابقة، اضغط على ( ألعابي )'.tr,
                             style: AppTextStyles.mediumRegular.copyWith(
                               color: const Color(0xFF666666),
                               fontSize: 14,
@@ -212,7 +213,7 @@ class _PurchaseGamesScreenState extends State<PurchaseGamesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('شراء ألعاب', style: AppTextStyles.largeTvBold),
+        title: Text('شراء ألعاب'.tr, style: AppTextStyles.largeTvBold),
         backgroundColor: AppColors.primaryRed,
         foregroundColor: AppColors.white,
       ),

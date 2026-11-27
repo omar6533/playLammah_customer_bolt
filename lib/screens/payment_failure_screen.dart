@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
@@ -54,7 +55,7 @@ class PaymentFailureScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xxl),
                   Text(
-                    'فشلت عملية الدفع',
+                    'فشلت عملية الدفع'.tr,
                     style: AppTextStyles.extraLargeTvBold.copyWith(
                       color: AppColors.white,
                       fontSize: 48,
@@ -63,7 +64,7 @@ class PaymentFailureScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
-                    errorMessage ?? 'حدث خطأ أثناء معالجة الدفع',
+                    errorMessage ?? 'حدث خطأ أثناء معالجة الدفع'.tr,
                     style: AppTextStyles.largeTv.copyWith(
                       color: AppColors.white,
                       fontSize: 24,
@@ -73,7 +74,7 @@ class PaymentFailureScreen extends StatelessWidget {
                   if (invoiceId != null) ...[
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'رقم الفاتورة: $invoiceId',
+                      'رقم الفاتورة: {a}'.trf({'a': invoiceId}),
                       style: AppTextStyles.mediumRegular.copyWith(
                         color: AppColors.white.withOpacity(0.8),
                         fontSize: 16,
@@ -100,7 +101,7 @@ class PaymentFailureScreen extends StatelessWidget {
                       elevation: 4,
                     ),
                     child: Text(
-                      'العودة للصفحة الرئيسية',
+                      'العودة للصفحة الرئيسية'.tr,
                       style: AppTextStyles.largeTvBold.copyWith(
                         color: AppColors.primaryRed,
                         fontSize: 24,
@@ -114,7 +115,7 @@ class PaymentFailureScreen extends StatelessWidget {
                       context.router.pop();
                     },
                     child: Text(
-                      'المحاولة مرة أخرى',
+                      'المحاولة مرة أخرى'.tr,
                       style: AppTextStyles.largeTv.copyWith(
                         color: AppColors.white,
                         fontSize: 20,

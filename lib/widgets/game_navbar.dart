@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -9,7 +10,7 @@ class GameNavbar extends StatelessWidget {
   final VoidCallback onHome;
   final String homeLabel;
 
-  const GameNavbar({
+  GameNavbar({
     super.key,
     this.currentTeamName = '',
     this.showTurnChip = true,
@@ -35,12 +36,12 @@ class GameNavbar extends StatelessWidget {
             const Spacer(),
             TextButton(
               onPressed: onHome,
-              child: Text(homeLabel,
+              child: Text(homeLabel.tr,
                   style: const TextStyle(color: Color(0xFF888888), fontSize: 13)),
             ),
             TextButton(
               onPressed: onEndGame,
-              child: const Text('أنهِ اللعبة',
+              child: Text('أنهِ اللعبة'.tr,
                   style: TextStyle(
                       color: AppColors.primaryRed,
                       fontWeight: FontWeight.w600,
@@ -50,8 +51,8 @@ class GameNavbar extends StatelessWidget {
             Image.asset(
               'assets/images/logo.png',
               height: 36,
-              errorBuilder: (_, __, ___) => const Text(
-                'لمه وتحدي',
+              errorBuilder: (_, __, ___) => Text(
+                'لمه وتحدي'.tr,
                 style: TextStyle(
                   color: AppColors.primaryRed,
                   fontWeight: FontWeight.w800,
@@ -90,7 +91,7 @@ class _TurnChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('دور الفريق:',
+              Text('دور الفريق:'.tr,
                   style: TextStyle(
                       color: Color(0xFF999999), fontSize: 10, height: 1.2)),
               Text(teamName,
@@ -121,10 +122,10 @@ class _ExitButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: const Color(0xFFE0E0E0)),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('خروج',
+            Text('خروج'.tr,
                 style: TextStyle(
                     color: Color(0xFF555555),
                     fontSize: 13,

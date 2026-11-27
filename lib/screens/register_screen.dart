@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,8 +49,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (_formKey.currentState!.validate()) {
       if (!_acceptedTerms) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('الرجاء الموافقة على الشروط والأحكام'),
+          SnackBar(
+            content: Text('الرجاء الموافقة على الشروط والأحكام'.tr),
             backgroundColor: AppColors.error,
           ),
         );
@@ -132,28 +133,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: Form(
           key: _formKey,
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: AppLanguage.dir,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppTextLink(
-                  'العودة إلى الرئيسية',
+                  'العودة إلى الرئيسية'.tr,
                   onTap: () => context.router.replace(const HomeRoute()),
-                  trailingIcon: Icons.arrow_forward,
+                  trailingIcon: AppLanguage.isEnglish ? Icons.arrow_back : Icons.arrow_forward,
                 ),
                 const SizedBox(height: 12),
-                const AuthTitle('إنشاء حساب جديد'),
+                AuthTitle('إنشاء حساب جديد'.tr),
                 const SizedBox(height: 4),
-                const AuthSubtitle('أنشئ حسابك وابدأ التحدي مع ربعك'),
+                AuthSubtitle('أنشئ حسابك وابدأ التحدي مع ربعك'.tr),
                 const SizedBox(height: AppSpacing.xl),
 
                 // Name
                 AuthFormField(
-                  label: 'الاسم *',
-                  hint: 'يرجى إدخال الاسم',
+                  label: 'الاسم *'.tr,
+                  hint: 'يرجى إدخال الاسم'.tr,
                   controller: _nameController,
                   validator: (v) =>
-                      (v == null || v.isEmpty) ? 'الرجاء إدخال الاسم' : null,
+                      (v == null || v.isEmpty) ? 'الرجاء إدخال الاسم'.tr : null,
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
@@ -164,29 +165,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     children: [
                       Expanded(
                         child: AuthFormField(
-                          label: 'رقم الجوال *',
+                          label: 'رقم الجوال *'.tr,
                           hint: 'xxxxxxxx',
                           controller: _mobileController,
                           keyboardType: TextInputType.phone,
                           prefixText: '+966  ',
                           validator: (v) => (v == null || v.isEmpty)
-                              ? 'الرجاء إدخال رقم الجوال'
+                              ? 'الرجاء إدخال رقم الجوال'.tr
                               : null,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: AuthFormField(
-                          label: 'البريد الإلكتروني *',
-                          hint: 'يرجى إدخال البريد الإلكتروني',
+                          label: 'البريد الإلكتروني *'.tr,
+                          hint: 'يرجى إدخال البريد الإلكتروني'.tr,
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
                           validator: (v) {
                             if (v == null || v.isEmpty) {
-                              return 'الرجاء إدخال البريد الإلكتروني';
+                              return 'الرجاء إدخال البريد الإلكتروني'.tr;
                             }
                             if (!v.contains('@')) {
-                              return 'الرجاء إدخال بريد إلكتروني صحيح';
+                              return 'الرجاء إدخال بريد إلكتروني صحيح'.tr;
                             }
                             return null;
                           },
@@ -196,27 +197,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   )
                 else ...[
                   AuthFormField(
-                    label: 'رقم الجوال *',
+                    label: 'رقم الجوال *'.tr,
                     hint: 'xxxxxxxx',
                     controller: _mobileController,
                     keyboardType: TextInputType.phone,
                     prefixText: '+966  ',
                     validator: (v) => (v == null || v.isEmpty)
-                        ? 'الرجاء إدخال رقم الجوال'
+                        ? 'الرجاء إدخال رقم الجوال'.tr
                         : null,
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   AuthFormField(
-                    label: 'البريد الإلكتروني *',
-                    hint: 'يرجى إدخال البريد الإلكتروني',
+                    label: 'البريد الإلكتروني *'.tr,
+                    hint: 'يرجى إدخال البريد الإلكتروني'.tr,
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     validator: (v) {
                       if (v == null || v.isEmpty) {
-                        return 'الرجاء إدخال البريد الإلكتروني';
+                        return 'الرجاء إدخال البريد الإلكتروني'.tr;
                       }
                       if (!v.contains('@')) {
-                        return 'الرجاء إدخال بريد إلكتروني صحيح';
+                        return 'الرجاء إدخال بريد إلكتروني صحيح'.tr;
                       }
                       return null;
                     },
@@ -226,18 +227,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Password
                 AuthFormField(
-                  label: 'كلمة المرور *',
-                  hint: 'يرجى إدخال كلمة المرور',
+                  label: 'كلمة المرور *'.tr,
+                  hint: 'يرجى إدخال كلمة المرور'.tr,
                   controller: _passwordController,
                   obscureText: _obscurePassword,
                   onToggleObscure: () =>
                       setState(() => _obscurePassword = !_obscurePassword),
                   validator: (v) {
                     if (v == null || v.isEmpty) {
-                      return 'الرجاء إدخال كلمة المرور';
+                      return 'الرجاء إدخال كلمة المرور'.tr;
                     }
                     if (v.length < 6) {
-                      return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                      return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'.tr;
                     }
                     return null;
                   },
@@ -246,18 +247,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Confirm password
                 AuthFormField(
-                  label: 'تأكيد كلمة المرور *',
-                  hint: 'يرجى إدخال كلمة المرور',
+                  label: 'تأكيد كلمة المرور *'.tr,
+                  hint: 'يرجى إدخال كلمة المرور'.tr,
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirmPassword,
                   onToggleObscure: () => setState(
                       () => _obscureConfirmPassword = !_obscureConfirmPassword),
                   validator: (v) {
                     if (v == null || v.isEmpty) {
-                      return 'الرجاء تأكيد كلمة المرور';
+                      return 'الرجاء تأكيد كلمة المرور'.tr;
                     }
                     if (v != _passwordController.text) {
-                      return 'كلمة المرور غير متطابقة';
+                      return 'كلمة المرور غير متطابقة'.tr;
                     }
                     return null;
                   },
@@ -278,16 +279,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     Expanded(
                       child: RichText(
-                        textDirection: TextDirection.rtl,
+                        textDirection: AppLanguage.dir,
                         text: TextSpan(
                           style: AppTextStyles.mediumRegular.copyWith(
                             color: AppColors.darkGray,
                             fontSize: 13,
                           ),
                           children: [
-                            const TextSpan(text: 'أوافق على '),
+                            TextSpan(text: 'أوافق على '.tr),
                             TextSpan(
-                              text: 'الشروط والأحكام',
+                              text: 'الشروط والأحكام'.tr,
                               style: AppTextStyles.mediumRegular.copyWith(
                                 color: AppColors.primaryRed,
                                 fontSize: 13,
@@ -310,7 +311,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         AppTextLink(
-                          'تسجيل الدخول',
+                          'تسجيل الدخول'.tr,
                           onTap: () => context.router.pop(),
                         ),
                         GestureDetector(
@@ -334,7 +335,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ),
                                   )
                                 : Text(
-                                    '← إنشاء حساب',
+                                    '← إنشاء حساب'.tr,
                                     style: AppTextStyles.bodyBold.copyWith(
                                       color: AppColors.white,
                                       fontSize: 15,

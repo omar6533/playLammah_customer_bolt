@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -80,8 +81,8 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'لا توجد أسئلة في فئة: $name — يرجى اختيار فئة أخرى',
-            textDirection: TextDirection.rtl,
+            'لا توجد أسئلة في فئة: {a} — يرجى اختيار فئة أخرى'.trf({'a': name}),
+            textDirection: AppLanguage.dir,
           ),
           backgroundColor: AppColors.primaryRed,
           behavior: SnackBarBehavior.floating,
@@ -101,8 +102,8 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'إجمالي الأسئلة ($totalQuestions) أقل من 36 — اختر فئات بها أسئلة أكثر',
-            textDirection: TextDirection.rtl,
+            'إجمالي الأسئلة ({a}) أقل من 36 — اختر فئات بها أسئلة أكثر'.trf({'a': totalQuestions}),
+            textDirection: AppLanguage.dir,
           ),
           backgroundColor: AppColors.primaryRed,
           behavior: SnackBarBehavior.floating,
@@ -187,9 +188,9 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
             context.read<UserBloc>().add(LoadUserEvent(userId: state.gameRecord.userId));
             context.router.replace(QuestionGridRoute(gameId: state.gameId));
           } else if (state is InsufficientBalance) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text('رصيدك من الألعاب انتهى، اختر باقة للمتابعة',
-                  textDirection: TextDirection.rtl),
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text('رصيدك من الألعاب انتهى، اختر باقة للمتابعة'.tr,
+                  textDirection: AppLanguage.dir),
               backgroundColor: AppColors.primaryRed,
             ));
             PurchaseDialog.showStore(context);
@@ -241,7 +242,7 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
         SingleChildScrollView(
           padding: EdgeInsets.only(bottom: selectedCount > 0 ? 92 : 32),
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: AppLanguage.dir,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -279,8 +280,8 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
           EdgeInsets.fromLTRB(isDesktop ? 64 : 24, 32, isDesktop ? 64 : 24, 0),
       child: Column(
         children: [
-          const Text(
-            'الفئات',
+          Text(
+            'الفئات'.tr,
             style: TextStyle(
               color: AppColors.primaryRed,
               fontSize: 44,
@@ -290,7 +291,7 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'تختارون 6 فئات ، وترا إجمالي الأسئلة 36، خلوها متنوعة عشان تاخذون معلومات جديدة !',
+            'تختارون 6 فئات ، وترا إجمالي الأسئلة 36، خلوها متنوعة عشان تاخذون معلومات جديدة !'.tr,
             style: TextStyle(
               color: const Color(0xFF666666),
               fontSize: isDesktop ? 16 : 13,
@@ -315,10 +316,10 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
               ),
               child: TextField(
                 onChanged: (v) => setState(() => _searchQuery = v),
-                textAlign: TextAlign.right,
-                textDirection: TextDirection.rtl,
-                decoration: const InputDecoration(
-                  hintText: 'ابحث باسم الفئة ، الدولة',
+                textAlign: TextAlign.start,
+                textDirection: AppLanguage.dir,
+                decoration: InputDecoration(
+                  hintText: 'ابحث باسم الفئة ، الدولة'.tr,
                   hintStyle: TextStyle(color: Color(0xFF999999), fontSize: 14),
                   suffixIcon: Icon(Icons.search, color: AppColors.primaryRed),
                   border: InputBorder.none,
@@ -348,7 +349,7 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
         runSpacing: 8,
         alignment: WrapAlignment.center,
         children: [
-          _filterChip('أجد الفئات', null),
+          _filterChip('أجد الفئات'.tr, null),
           ...state.mainCategories.map((cat) => _filterChip(cat.nameAr, cat.id)),
         ],
       ),
@@ -528,8 +529,8 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
       onTap: () {
         if (hasNoQuestions) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('لا توجد أسئلة في هذه الفئة'),
+            SnackBar(
+              content: Text('لا توجد أسئلة في هذه الفئة'.tr),
               duration: Duration(seconds: 2),
             ),
           );
@@ -539,8 +540,8 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
               .add(ToggleSubcategoryEvent(subcategoryId: id));
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('لا يمكن اختيار أكثر من 6 فئات'),
+            SnackBar(
+              content: Text('لا يمكن اختيار أكثر من 6 فئات'.tr),
               duration: Duration(seconds: 2),
             ),
           );
@@ -575,7 +576,7 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
         ],
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: Row(
           children: [
             // Random button: full label on desktop, icon-only on mobile
@@ -591,14 +592,14 @@ class _CategorySelectionScreenState extends State<CategorySelectionScreen> {
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: isDesktop
-                    ? const Row(
+                    ? Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.shuffle_rounded,
                               color: Colors.white, size: 16),
                           SizedBox(width: 6),
                           Text(
-                            'اختيار فئات عشوائي',
+                            'اختيار فئات عشوائي'.tr,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 12,

@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -112,11 +113,11 @@ class QuestionAnswerCard extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: showAnswer
                   ? _ActionButton(
-                      label: 'أي فريق جاوب صح؟',
+                      label: 'أي فريق جاوب صح؟'.tr,
                       onTap: isSubmitting ? null : onSelectTeam,
                     )
                   : _ActionButton(
-                      label: 'الإجابة',
+                      label: 'الإجابة'.tr,
                       onTap: isSubmitting ? null : onShowAnswer,
                     ),
             ),
@@ -188,7 +189,7 @@ class _ReportButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'ملاحظة على السؤال',
+      message: 'ملاحظة على السؤال'.tr,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(20),
@@ -198,12 +199,12 @@ class _ReportButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: const Color(0xFFCCCCCC)),
           ),
-          child: const Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.flag_outlined, size: 16, color: Color(0xFF888888)),
               SizedBox(width: 4),
-              Text('ملاحظة',
+              Text('ملاحظة'.tr,
                   style: TextStyle(
                       color: Color(0xFF888888),
                       fontSize: 12,
@@ -368,8 +369,8 @@ class _AnswerReveal extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Text(
-            'الإجابة',
+          Text(
+            'الإجابة'.tr,
             style: TextStyle(
               color: AppColors.primaryRed,
               fontWeight: FontWeight.w600,

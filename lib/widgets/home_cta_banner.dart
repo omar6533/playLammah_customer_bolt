@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -67,12 +68,12 @@ class HomeCtaBanner extends StatelessWidget {
               vertical: isDesktop ? 48 : 36,
             ),
             child: Directionality(
-              textDirection: TextDirection.rtl,
+              textDirection: AppLanguage.dir,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '! لعبتك الأولى علينا',
+                    '! لعبتك الأولى علينا'.tr,
                     style: AppTextStyles.xlargeTvExtraBold.copyWith(
                       color: AppColors.primaryRed,
                       fontSize: isDesktop ? 40 : 26,
@@ -81,7 +82,7 @@ class HomeCtaBanner extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'جاهزين تلعبون؟ جربها الآن',
+                    'جاهزين تلعبون؟ جربها الآن'.tr,
                     style: AppTextStyles.mediumRegular.copyWith(
                       color: AppColors.darkGray,
                       fontSize: isDesktop ? 16 : 14,
@@ -93,7 +94,7 @@ class HomeCtaBanner extends StatelessWidget {
                     onPressed: onCtaTap,
                     // arrow_forward mirrors to ← in RTL context
                     icon: const Icon(Icons.arrow_forward, size: 16),
-                    label: const Text('إنشاء لعبة'),
+                    label: Text('إنشاء لعبة'.tr),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryRed,
                       foregroundColor: Colors.white,

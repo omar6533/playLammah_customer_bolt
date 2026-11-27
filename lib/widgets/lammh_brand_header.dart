@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:trivia_game/widgets/lammah_logo.dart';
 import '../theme/app_colors.dart';
@@ -29,7 +30,7 @@ class LammhBrandHeader extends StatelessWidget {
         LammhLogo(size: logoSize),
         const SizedBox(height: 32),
         Text(
-          'لمة ونتحدى',
+          'لمة ونتحدى'.tr,
           style: AppTextStyles.textXx2TvExtraBold.copyWith(
             color: logoColor,
             fontSize: titleFontSize,

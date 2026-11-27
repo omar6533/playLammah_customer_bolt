@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -82,22 +83,22 @@ class StoreService {
 
   Future<PromoCode> validatePromoCode(String raw) async {
     final code = raw.trim().toUpperCase();
-    if (code.isEmpty) throw const PromoCodeException('أدخل رمز الخصم');
+    if (code.isEmpty) throw PromoCodeException('أدخل رمز الخصم'.tr);
     final doc = await _db.collection('promo_codes').doc(code).get();
     final d = doc.data();
-    if (!doc.exists || d == null) throw const PromoCodeException('رمز الخصم غير صحيح');
-    if ((d['is_active'] as bool?) == false) throw const PromoCodeException('رمز الخصم غير فعّال');
+    if (!doc.exists || d == null) throw PromoCodeException('رمز الخصم غير صحيح'.tr);
+    if ((d['is_active'] as bool?) == false) throw PromoCodeException('رمز الخصم غير فعّال'.tr);
     final expiresAt = (d['expires_at'] as Timestamp?)?.toDate();
     if (expiresAt != null && DateTime.now().isAfter(expiresAt)) {
-      throw const PromoCodeException('انتهت صلاحية رمز الخصم');
+      throw PromoCodeException('انتهت صلاحية رمز الخصم'.tr);
     }
     final maxUses = (d['max_uses'] as num?)?.toInt();
     final used = (d['used_count'] as num?)?.toInt() ?? 0;
     if (maxUses != null && used >= maxUses) {
-      throw const PromoCodeException('تم استخدام رمز الخصم بالكامل');
+      throw PromoCodeException('تم استخدام رمز الخصم بالكامل'.tr);
     }
     final percent = (d['discount_percent'] as num?)?.toInt() ?? 0;
-    if (percent <= 0) throw const PromoCodeException('رمز الخصم غير صحيح');
+    if (percent <= 0) throw PromoCodeException('رمز الخصم غير صحيح'.tr);
     return PromoCode(code: code, discountPercent: percent.clamp(1, 99));
   }
 

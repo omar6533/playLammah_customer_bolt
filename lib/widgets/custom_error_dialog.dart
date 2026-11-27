@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -100,7 +101,7 @@ class CustomErrorDialog extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xl),
           PrimaryButton(
-            text: buttonText ?? 'حسناً',
+            text: buttonText ?? 'حسناً'.tr,
             onPressed: () {
               Navigator.of(context).pop();
               onButtonPressed?.call();

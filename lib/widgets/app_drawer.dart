@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,7 +23,7 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: AppLanguage.dir,
       child: Drawer(
         backgroundColor: AppColors.white,
         child: SafeArea(
@@ -72,21 +73,21 @@ class AppDrawer extends StatelessWidget {
                                 _drawerActionLink(
                                   context,
                                   Icons.add_circle_outline,
-                                  'إنشاء لعبة',
+                                  'إنشاء لعبة'.tr,
                                   () => context.router
                                       .push(const CategorySelectionRoute()),
                                 ),
                                 _drawerActionLink(
                                   context,
                                   Icons.emoji_events_outlined,
-                                  'ألعابي',
+                                  'ألعابي'.tr,
                                   () =>
                                       context.router.push(const MyGamesRoute()),
                                 ),
                                 _drawerActionLink(
                                   context,
                                   Icons.card_giftcard_outlined,
-                                  'الباقات',
+                                  'الباقات'.tr,
                                   () => PurchaseDialog.show(
                                     context: context,
                                     moyasarApiKey: AppConfig.moyasarApiKey,
@@ -98,7 +99,7 @@ class AppDrawer extends StatelessWidget {
                                           .showSnackBar(
                                         SnackBar(
                                             content: Text(
-                                                'تم اختيار: ${package.title}')),
+                                                'تم اختيار: {a}'.trf({'a': package.title}))),
                                       );
                                     },
                                   ),
@@ -107,9 +108,16 @@ class AppDrawer extends StatelessWidget {
                                 _drawerActionLink(
                                   context,
                                   Icons.play_circle_outline,
-                                  'ابدأ اللعب',
+                                  'ابدأ اللعب'.tr,
                                   () => context.router.push(const LoginRoute()),
                                 ),
+                              // Shown in the other language so it's findable either way.
+                              _drawerActionLink(
+                                context,
+                                Icons.language,
+                                AppLanguage.isEnglish ? 'العربية' : 'English',
+                                () => AppLanguage.setEnglish(!AppLanguage.isEnglish),
+                              ),
                               const SizedBox(height: 8),
                             ],
                           ),
@@ -127,7 +135,7 @@ class AppDrawer extends StatelessWidget {
                                   TextButton(
                                     onPressed: () => _confirmDeleteAccount(context),
                                     child: Text(
-                                      'حذف الحساب',
+                                      'حذف الحساب'.tr,
                                       style: AppTextStyles.mediumRegular.copyWith(
                                         color: const Color(0xFF999999),
                                         fontSize: 13,
@@ -177,7 +185,7 @@ class AppDrawer extends StatelessWidget {
                   color: AppColors.navbarDark,
                   fontSize: 15,
                 ),
-                textDirection: TextDirection.rtl,
+                textDirection: AppLanguage.dir,
               ),
               const SizedBox(height: 2),
               const SizedBox(height: 4),
@@ -198,17 +206,17 @@ class AppDrawer extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: AlertDialog(
-          title: const Text('حذف الحساب'),
-          content: const Text(
-            'سيتم حذف حسابك وألعابك ورصيدك نهائياً، ولا يمكن التراجع عن ذلك. هل أنت متأكد؟',
+          title: Text('حذف الحساب'.tr),
+          content: Text(
+            'سيتم حذف حسابك وألعابك ورصيدك نهائياً، ولا يمكن التراجع عن ذلك. هل أنت متأكد؟'.tr,
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('إلغاء'.tr)),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('حذف نهائياً', style: TextStyle(color: AppColors.primaryRed)),
+              child: Text('حذف نهائياً'.tr, style: TextStyle(color: AppColors.primaryRed)),
             ),
           ],
         ),
@@ -227,13 +235,13 @@ class AppDrawer extends StatelessWidget {
       navigator.pop(); // drawer
       authBloc.add(const LogoutEvent());
       router.replaceAll([const HomeRoute()]);
-      messenger.showSnackBar(const SnackBar(
-        content: Text('تم حذف حسابك', textDirection: TextDirection.rtl),
+      messenger.showSnackBar(SnackBar(
+        content: Text('تم حذف حسابك'.tr, textDirection: AppLanguage.dir),
       ));
     } catch (e) {
       navigator.pop(); // loader
-      messenger.showSnackBar(const SnackBar(
-        content: Text('تعذر حذف الحساب، حاول مرة أخرى', textDirection: TextDirection.rtl),
+      messenger.showSnackBar(SnackBar(
+        content: Text('تعذر حذف الحساب، حاول مرة أخرى'.tr, textDirection: AppLanguage.dir),
         backgroundColor: AppColors.primaryRed,
       ));
     }
@@ -259,7 +267,7 @@ class AppDrawer extends StatelessWidget {
             const Icon(Icons.logout, color: AppColors.white, size: 18),
             const SizedBox(width: 8),
             Text(
-              'الخروج',
+              'الخروج'.tr,
               style: AppTextStyles.mediumBold.copyWith(
                 color: AppColors.white,
                 fontSize: 15,
@@ -285,7 +293,7 @@ class AppDrawer extends StatelessWidget {
         ),
         alignment: Alignment.center,
         child: Text(
-          'تسجيل الدخول',
+          'تسجيل الدخول'.tr,
           style: AppTextStyles.mediumBold.copyWith(
             color: AppColors.white,
             fontSize: 15,

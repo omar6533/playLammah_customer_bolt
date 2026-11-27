@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../models/sub_category.dart';
 import '../services/app_service.dart';
@@ -90,7 +91,7 @@ class _HomeCategoriesSectionState extends State<HomeCategoriesSection> {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: widget.isDesktop ? 56 : 40),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: Column(
           children: [
             Padding(
@@ -98,12 +99,12 @@ class _HomeCategoriesSectionState extends State<HomeCategoriesSection> {
                   EdgeInsets.symmetric(horizontal: widget.isDesktop ? 64 : 24),
               child: Column(
                 children: [
-                  Text('شرح الفئات',
+                  Text('شرح الفئات'.tr,
                       style: AppTextStyles.xlargeTvExtraBold
                           .copyWith(color: AppColors.primaryRed, fontSize: 28)),
                   const SizedBox(height: 12),
                   Text(
-                    'تختارون 6 فئات، وترا إجمالي الأسئلة 36، خلوها متنوعة عشان تاخذون معلومات جديدة !',
+                    'تختارون 6 فئات، وترا إجمالي الأسئلة 36، خلوها متنوعة عشان تاخذون معلومات جديدة !'.tr,
                     style: AppTextStyles.mediumRegular
                         .copyWith(color: AppColors.darkGray, fontSize: 15),
                     textAlign: TextAlign.center,
@@ -147,15 +148,17 @@ class _HomeCategoriesSectionState extends State<HomeCategoriesSection> {
               ),
               const SizedBox(height: 20),
               RedPillButton(
-                label: '← شرح الفئة',
+                label: '← شرح الفئة'.tr,
                 onTap: widget.onCategoryTap,
                 horizontal: 24,
                 vertical: 12,
                 fontSize: 14,
               ),
               const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // Many categories don't fit as one row of dots on a phone.
+              Wrap(
+                alignment: WrapAlignment.center,
+                runSpacing: 6,
                 children: List.generate(
                   _categories.length,
                   (i) => AnimatedContainer(

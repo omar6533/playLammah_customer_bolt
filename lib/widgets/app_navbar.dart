@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'balance_chip.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -33,13 +34,13 @@ class AppNavbar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: AppLanguage.dir,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               _logo(large: true),
               const SizedBox(width: 40),
-              _navLink('ابدأ اللعب', onTap: () {
+              _navLink('ابدأ اللعب'.tr, onTap: () {
                 final state = context.read<AuthBloc>().state;
                 if (state is Authenticated) {
                   context.router.push(const CategorySelectionRoute());
@@ -74,7 +75,7 @@ class AppNavbar extends StatelessWidget {
                     color: AppColors.primaryRed,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.arrow_forward,
+                  child: Icon(AppLanguage.isEnglish ? Icons.arrow_back : Icons.arrow_forward,
                       color: AppColors.white, size: 20),
                 ),
               )
@@ -114,7 +115,7 @@ class AppNavbar extends StatelessWidget {
           fontSize: 15,
           fontWeight: FontWeight.w500,
         ),
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
       ),
     );
   }
@@ -153,19 +154,19 @@ class AppNavbar extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
-              'إنشاء لعبة',
+              'إنشاء لعبة'.tr,
               style: AppTextStyles.mediumBold.copyWith(
                 color: AppColors.white,
                 fontSize: 14,
               ),
-              textDirection: TextDirection.rtl,
+              textDirection: AppLanguage.dir,
             ),
           ),
         ),
         const SizedBox(width: 16),
         // Profile card — opens the user's games (no separate nav link)
         Tooltip(
-          message: 'ألعابي',
+          message: 'ألعابي'.tr,
           child: GestureDetector(
             onTap: () => context.router.push(const MyGamesRoute()),
             child: Container(
@@ -188,7 +189,7 @@ class AppNavbar extends StatelessWidget {
                           color: AppColors.navbarDark,
                           fontSize: 14,
                         ),
-                        textDirection: TextDirection.rtl,
+                        textDirection: AppLanguage.dir,
                       ),
                       const SizedBox(height: 2),
                       BalanceChip(balance: balance, fontSize: 12),
@@ -243,12 +244,12 @@ class AppNavbar extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
-          'تسجيل الدخول',
+          'تسجيل الدخول'.tr,
           style: AppTextStyles.mediumBold.copyWith(
             color: AppColors.white,
             fontSize: 14,
           ),
-          textDirection: TextDirection.rtl,
+          textDirection: AppLanguage.dir,
         ),
       ),
     );

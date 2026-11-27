@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -22,7 +23,7 @@ class HomeHeroSection extends StatelessWidget {
         vertical: isDesktop ? 80 : 48,
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: AppLanguage.dir,
         child: Column(
           children: [
             Container(
@@ -34,7 +35,7 @@ class HomeHeroSection extends StatelessWidget {
                     color: AppColors.primaryRed.withValues(alpha: 0.25)),
               ),
               child: Text(
-                'لعبة ثقافية جماعية من شخصين فأكثر',
+                'لعبة ثقافية جماعية من شخصين فأكثر'.tr,
                 style: AppTextStyles.mediumRegular
                     .copyWith(color: AppColors.primaryRed, fontSize: 13),
               ),
@@ -42,7 +43,7 @@ class HomeHeroSection extends StatelessWidget {
             const SizedBox(height: 28),
             RichText(
               textAlign: TextAlign.center,
-              textDirection: TextDirection.rtl,
+              textDirection: AppLanguage.dir,
               text: TextSpan(
                 style: AppTextStyles.xlargeTvExtraBold.copyWith(
                   color: AppColors.primaryRed,
@@ -52,7 +53,7 @@ class HomeHeroSection extends StatelessWidget {
                 ),
                 children: [
                   TextSpan(
-                    text: 'لمّة',
+                    text: 'لمّة'.tr,
                     style: AppTextStyles.xlargeTvExtraBold.copyWith(
                       color: AppColors.primaryRed,
                       fontSize: isDesktop ? 72 : 40,
@@ -60,12 +61,12 @@ class HomeHeroSection extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const TextSpan(text: ' وتحدي وين تبي'),
+                  TextSpan(text: ' وتحدي وين تبي'.tr),
                 ],
               ),
             ),
             const SizedBox(height: 36),
-            RedPillButton(label: 'ألعب الآن', onTap: onCtaTap),
+            RedPillButton(label: 'ألعب الآن'.tr, onTap: onCtaTap),
           ],
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import '../utils/game_board.dart';
 import 'dart:async';
 import 'package:auto_route/auto_route.dart';
@@ -151,21 +152,21 @@ class _QuestionDisplayScreenState extends State<QuestionDisplayScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('إنهاء اللعبة',
+        title: Text('إنهاء اللعبة'.tr,
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: AppColors.primaryRed, fontWeight: FontWeight.w800)),
-        content: const Text('هل تريد حقاً الخروج من اللعبة؟',
+        content: Text('هل تريد حقاً الخروج من اللعبة؟'.tr,
             textAlign: TextAlign.center),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+              onPressed: () => Navigator.pop(ctx), child: Text('إلغاء'.tr)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               context.router.popUntilRoot();
             },
-            child: const Text('خروج',
+            child: Text('خروج'.tr,
                 style: TextStyle(color: AppColors.primaryRed)),
           ),
         ],
@@ -178,15 +179,15 @@ class _QuestionDisplayScreenState extends State<QuestionDisplayScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text('إظهار الفائز',
+        title: Text('إظهار الفائز'.tr,
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: AppColors.primaryRed, fontWeight: FontWeight.w800)),
-        content: const Text('هل تريد إنهاء اللعبة وإظهار الفائز؟',
+        content: Text('هل تريد إنهاء اللعبة وإظهار الفائز؟'.tr,
             textAlign: TextAlign.center),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+              onPressed: () => Navigator.pop(ctx), child: Text('إلغاء'.tr)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
@@ -198,7 +199,7 @@ class _QuestionDisplayScreenState extends State<QuestionDisplayScreen> {
               context.read<GameBloc>().add(
                   CompleteGameEvent(gameId: widget.gameId, winner: winner));
             },
-            child: const Text('إنهاء',
+            child: Text('إنهاء'.tr,
                 style: TextStyle(color: AppColors.primaryRed)),
           ),
         ],
@@ -324,7 +325,7 @@ class _QuestionDisplayScreenState extends State<QuestionDisplayScreen> {
                     : gameState.leftTeam.name;
 
                 return Directionality(
-                  textDirection: TextDirection.rtl,
+                  textDirection: AppLanguage.dir,
                   child: Column(
                     children: [
                       GameNavbar(
@@ -332,7 +333,7 @@ class _QuestionDisplayScreenState extends State<QuestionDisplayScreen> {
                         onExit: _showExitDialog,
                         onEndGame: () => _showWinnerDialog(gameState),
                         onHome: () => context.router.pop(),
-                        homeLabel: 'الرجوع للوحة',
+                        homeLabel: 'الرجوع للوحة'.tr,
                       ),
                       Expanded(
                         child: _buildMainContent(context, gameState, question),

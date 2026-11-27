@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,9 +73,9 @@ class _LandingScreenState extends State<LandingScreen> {
                 );
               }
 
-              return const Center(
+              return Center(
                 child: Text(
-                  'خطأ في تحميل البيانات',
+                  'خطأ في تحميل البيانات'.tr,
                   style: TextStyle(color: AppColors.white),
                 ),
               );
@@ -132,7 +133,7 @@ class _LandingScreenState extends State<LandingScreen> {
                   clipBehavior: Clip.none,
                   children: [
                     _buildNavButton(
-                      'إنشاء لعبة\nجديدة',
+                      'إنشاء لعبة\nجديدة'.tr,
                       Icons.add,
                       const LinearGradient(
                         colors: [Color(0xFFFF6B35), Color(0xFFF7931E)],
@@ -242,7 +243,7 @@ class _LandingScreenState extends State<LandingScreen> {
                 clipBehavior: Clip.none,
                 children: [
                   _buildNavButton(
-                    'إنشاء لعبة\nجديدة',
+                    'إنشاء لعبة\nجديدة'.tr,
                     Icons.add,
                     const LinearGradient(
                       colors: [Color(0xFFFF6B35), Color(0xFFF7931E)],
@@ -275,7 +276,7 @@ class _LandingScreenState extends State<LandingScreen> {
                 ],
               ),
               _buildNavButton(
-                'اشتر لعبة\nجديدة',
+                'اشتر لعبة\nجديدة'.tr,
                 Icons.shopping_cart,
                 const LinearGradient(
                   colors: [Color(0xFFF7931E), Color(0xFFFDC830)],
@@ -288,7 +289,7 @@ class _LandingScreenState extends State<LandingScreen> {
                   onPackageSelected: (package) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('تم اختيار: ${package.title}'),
+                        content: Text('تم اختيار: {a}'.trf({'a': package.title})),
                       ),
                     );
                   },
@@ -303,7 +304,7 @@ class _LandingScreenState extends State<LandingScreen> {
                 () => context.router.push(const MyGamesRoute()),
               ),
               _buildNavButton(
-                'تواصل\nمعنا',
+                'تواصل\nمعنا'.tr,
                 Icons.phone,
                 null,
                 () {},
@@ -311,7 +312,7 @@ class _LandingScreenState extends State<LandingScreen> {
                 textColor: AppColors.white,
               ),
               _buildNavButton(
-                'الخروج',
+                'الخروج'.tr,
                 Icons.logout,
                 null,
                 () {
@@ -370,7 +371,7 @@ class _LandingScreenState extends State<LandingScreen> {
                   child:
                       const Icon(Icons.shopping_cart, color: AppColors.white),
                 ),
-                title: const Text('اشتر لعبة جديدة'),
+                title: Text('اشتر لعبة جديدة'.tr),
                 trailing: hasTrials
                     ? Container(
                         padding: const EdgeInsets.symmetric(
@@ -402,7 +403,7 @@ class _LandingScreenState extends State<LandingScreen> {
                         // Success message can remain a SnackBar or use a success dialog
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('تم اختيار: ${package.title}'),
+                            content: Text('تم اختيار: {a}'.trf({'a': package.title})),
                           ),
                         );
                       }
@@ -436,7 +437,7 @@ class _LandingScreenState extends State<LandingScreen> {
                   ),
                   child: const Icon(Icons.phone, color: AppColors.primaryRed),
                 ),
-                title: const Text('تواصل معنا'),
+                title: Text('تواصل معنا'.tr),
                 onTap: () {
                   Navigator.pop(context);
                 },
@@ -450,7 +451,7 @@ class _LandingScreenState extends State<LandingScreen> {
                   ),
                   child: const Icon(Icons.logout, color: AppColors.white),
                 ),
-                title: const Text('الخروج'),
+                title: Text('الخروج'.tr),
                 onTap: () {
                   Navigator.pop(context);
                   context.read<AuthBloc>().add(const LogoutEvent());
@@ -521,7 +522,7 @@ class _LandingScreenState extends State<LandingScreen> {
         ),
         const SizedBox(height: AppSpacing.xxl),
         Text(
-          "إنشاء لعبة جديدة",
+          "إنشاء لعبة جديدة".tr,
           style: AppTextStyles.extraLargeTvBold.copyWith(
             color: AppColors.white,
             fontSize: 64,
@@ -530,7 +531,7 @@ class _LandingScreenState extends State<LandingScreen> {
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          'لعبة جماعية تفاعلية نختبر فيها معرفتكم و ثقافتكم',
+          'لعبة جماعية تفاعلية نختبر فيها معرفتكم و ثقافتكم'.tr,
           style: AppTextStyles.largeTv.copyWith(
             color: AppColors.white,
             fontSize: 24,
@@ -552,7 +553,7 @@ class _LandingScreenState extends State<LandingScreen> {
       child: Column(
         children: [
           Text(
-            'لإنشاء لعبة جديدة اضغط على ( لعبة جديدة )',
+            'لإنشاء لعبة جديدة اضغط على ( لعبة جديدة )'.tr,
             style: AppTextStyles.largeTv.copyWith(
               color: AppColors.white,
               fontSize: 22,
@@ -561,7 +562,7 @@ class _LandingScreenState extends State<LandingScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            'و لستعراج الألعاب السابقة، اضغط على ( ألعابي )',
+            'و لستعراج الألعاب السابقة، اضغط على ( ألعابي )'.tr,
             style: AppTextStyles.largeTv.copyWith(
               color: AppColors.white,
               fontSize: 22,
@@ -606,7 +607,7 @@ class _LandingScreenState extends State<LandingScreen> {
           //   () {},
           // ),
           _buildModernActionCard(
-            'أنشئ\nلعبتك',
+            'أنشئ\nلعبتك'.tr,
             Icons.add,
             const Color(0xFFB23838),
             () => context.router.push(const CategorySelectionRoute()),
@@ -626,7 +627,7 @@ class _LandingScreenState extends State<LandingScreen> {
           //   () {},
           // ),
           _buildModernActionCard(
-            'ألعابي',
+            'ألعابي'.tr,
             Icons.emoji_events,
             const Color(0xFF15A591),
             () => context.router.push(const MyGamesRoute()),

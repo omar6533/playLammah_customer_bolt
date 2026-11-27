@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_text_styles.dart';
 
@@ -25,13 +26,13 @@ class HomeStatsSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 40),
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: AppLanguage.dir,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _statItem('+40', 'فئة'),
-                _statItem('+36', 'سؤال بكل جولة'),
-                _statItem('3', 'وسائل مساعدة'),
+                _statItem('+40', 'فئة'.tr),
+                _statItem('+36', 'سؤال بكل جولة'.tr),
+                _statItem('3', 'وسائل مساعدة'.tr),
               ],
             ),
           ),

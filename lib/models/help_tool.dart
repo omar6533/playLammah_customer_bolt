@@ -1,11 +1,15 @@
 /// A help tool (وسيلة مساعدة) a team can pick before the game and use once.
+import '../l10n/app_language.dart';
+
 class HelpTool {
   /// Stored on the game document; keep stable.
   final String key;
-  final String label;
+  final String _arLabel;
   final String icon;
 
-  const HelpTool(this.key, this.label, this.icon);
+  const HelpTool(this.key, this._arLabel, this.icon);
+
+  String get label => _arLabel.tr;
 }
 
 const List<HelpTool> kHelpTools = [

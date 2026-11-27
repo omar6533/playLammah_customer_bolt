@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import 'category_image.dart';
@@ -105,8 +106,8 @@ class CategoryCard extends StatelessWidget {
                               ),
                               child: Text(
                                 questionCount! == 0
-                                    ? 'لا توجد أسئلة'
-                                    : '${questionCount!} سؤال',
+                                    ? 'لا توجد أسئلة'.tr
+                                    : '{a} سؤال'.trf({'a': questionCount!}),
                                 style: TextStyle(
                                   color: questionCount! == 0
                                       ? Colors.white

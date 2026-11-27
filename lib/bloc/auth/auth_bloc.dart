@@ -1,3 +1,4 @@
+import 'package:trivia_game/l10n/app_language.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,7 +49,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       if (result['success'] == true) {
         emit(_signedInState(result['userId']));
       } else {
-        emit(const AuthError(message: 'تعذر تسجيل الدخول، حاول مرة أخرى'));
+        emit(AuthError(message: 'تعذر تسجيل الدخول، حاول مرة أخرى'.tr));
       }
     } catch (e) {
       emit(AuthError(message: authErrorMessage(e)));
@@ -77,7 +78,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         }
         emit(_signedInState(result['userId'], emailSent: sent));
       } else {
-        emit(const AuthError(message: 'تعذر إنشاء الحساب، حاول مرة أخرى'));
+        emit(AuthError(message: 'تعذر إنشاء الحساب، حاول مرة أخرى'.tr));
       }
     } catch (e) {
       emit(AuthError(message: authErrorMessage(e)));
@@ -128,30 +129,30 @@ String authErrorMessage(Object e) {
   if (e is FirebaseAuthException) {
     switch (e.code) {
       case 'invalid-email':
-        return 'البريد الإلكتروني غير صحيح';
+        return 'البريد الإلكتروني غير صحيح'.tr;
       case 'user-disabled':
-        return 'تم إيقاف هذا الحساب';
+        return 'تم إيقاف هذا الحساب'.tr;
       case 'user-not-found':
       case 'wrong-password':
       case 'invalid-credential':
       case 'INVALID_LOGIN_CREDENTIALS':
-        return 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+        return 'البريد الإلكتروني أو كلمة المرور غير صحيحة'.tr;
       case 'email-already-in-use':
-        return 'هذا البريد الإلكتروني مسجل مسبقاً، سجّل الدخول بدلاً من ذلك';
+        return 'هذا البريد الإلكتروني مسجل مسبقاً، سجّل الدخول بدلاً من ذلك'.tr;
       case 'weak-password':
-        return 'كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل';
+        return 'كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل'.tr;
       case 'too-many-requests':
-        return 'محاولات كثيرة، يرجى الانتظار قليلاً ثم المحاولة مرة أخرى';
+        return 'محاولات كثيرة، يرجى الانتظار قليلاً ثم المحاولة مرة أخرى'.tr;
       case 'network-request-failed':
-        return 'تحقق من اتصالك بالإنترنت';
+        return 'تحقق من اتصالك بالإنترنت'.tr;
       case 'expired-action-code':
-        return 'انتهت صلاحية الرابط، اطلب رابطاً جديداً';
+        return 'انتهت صلاحية الرابط، اطلب رابطاً جديداً'.tr;
       case 'invalid-action-code':
-        return 'الرابط غير صالح أو تم استخدامه من قبل';
+        return 'الرابط غير صالح أو تم استخدامه من قبل'.tr;
     }
   }
   if (e is FirebaseFunctionsException && e.code == 'resource-exhausted') {
-    return 'انتظر دقيقة قبل طلب رسالة جديدة';
+    return 'انتظر دقيقة قبل طلب رسالة جديدة'.tr;
   }
-  return 'حدث خطأ غير متوقع، حاول مرة أخرى';
+  return 'حدث خطأ غير متوقع، حاول مرة أخرى'.tr;
 }
