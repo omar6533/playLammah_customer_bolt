@@ -27,3 +27,13 @@ test('rejects a transaction not signed by Apple', async () => {
   const forged = `${header}.${payload}.${sig.toString('base64url')}`;
   await assert.rejects(_internal.verifierFor(Environment.SANDBOX).verifyAndDecodeTransaction(forged));
 });
+
+test('games are read from App Store product ids', () => {
+  const { productIdGames } = require('./purchases')._internal;
+  assert.equal(productIdGames('com.play.playLammh.games3'), 3);
+  assert.equal(productIdGames('com.play.playLammh.games10'), 10);
+  assert.equal(productIdGames('com.play.playLammh.games0'), 0);
+  assert.equal(productIdGames('com.play.playLammhXgames5'), 0);
+  assert.equal(productIdGames('com.other.app.games5'), 0);
+  assert.equal(productIdGames('com.play.playLammh.games1000'), 0);
+});

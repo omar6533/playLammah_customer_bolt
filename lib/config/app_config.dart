@@ -1,3 +1,4 @@
+import 'store_flags.dart';
 class AppConfig {
   static const bool useMockData = false;
 
@@ -14,11 +15,12 @@ class AppConfig {
         20: 150,
       };
 
-  static const String moyasarApiKey = String.fromEnvironment(
-    'MOYASAR_API_KEY',
-    defaultValue: 'sk_live_iHvvDN7wWJDSWMWK22ijfCPyNRcy1E7jgzYpDSVM',
-    //prod sk_live_iHvvDN7wWJDSWMWK22ijfCPyNRcy1E7jgzYpDSVM
-  );
+  static const String moyasarApiKey = kAppleStoreBuild
+      ? ''
+      : String.fromEnvironment(
+          'MOYASAR_API_KEY',
+          defaultValue: 'sk_live_iHvvDN7wWJDSWMWK22ijfCPyNRcy1E7jgzYpDSVM',
+        );
 
   static const String paymentCallbackUrl =
       'https://allmahgame.com/customer/payment-callback';

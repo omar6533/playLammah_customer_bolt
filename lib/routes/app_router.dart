@@ -19,6 +19,8 @@ import '../screens/payment_success_screen.dart';
 import '../screens/verify_email_screen.dart';
 import '../screens/auth_action_screen.dart';
 
+import '../config/store_flags.dart';
+
 part 'app_router.gr.dart';
 
 @AutoRouterConfig()
@@ -35,11 +37,14 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: QuestionGridRoute.page),
         AutoRoute(page: QuestionDisplayRoute.page),
         AutoRoute(page: MyGamesRoute.page),
-        AutoRoute(page: PurchaseGamesRoute.page),
         AutoRoute(page: GameOverRoute.page),
         AutoRoute(page: PaymentSuccessRoute.page),
-        AutoRoute(page: PaymentFailureRoute.page),
-        AutoRoute(page: PaymentWebviewRoute.page),
+        // Moyasar checkout: website only, left out of the App Store binary.
+        if (!kAppleStoreBuild) ...[
+          AutoRoute(page: PurchaseGamesRoute.page),
+          AutoRoute(page: PaymentFailureRoute.page),
+          AutoRoute(page: PaymentWebviewRoute.page),
+        ],
         AutoRoute(page: VerifyEmailRoute.page),
         AutoRoute(page: AuthActionRoute.page),
       ];

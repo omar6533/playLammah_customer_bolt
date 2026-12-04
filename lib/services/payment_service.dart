@@ -1,9 +1,10 @@
+import '../config/store_flags.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class PaymentService {
   final String apiKey;
-  final String baseUrl = 'https://api.moyasar.com/v1';
+  final String baseUrl = kAppleStoreBuild ? '' : 'https://api.moyasar.com/v1';
 
   PaymentService({required this.apiKey});
 

@@ -1,3 +1,4 @@
+import '../config/store_flags.dart';
 import 'package:trivia_game/l10n/app_language.dart';
 import 'dart:async';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -37,7 +38,8 @@ class AppleIapService {
 
   /// Apple requires In-App Purchase for digital goods inside the iOS app;
   /// the website keeps using Moyasar.
-  static bool get isEnabled => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  static bool get isEnabled =>
+      kAppleStoreBuild || (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS);
 
   final _events = StreamController<ApplePurchaseEvent>.broadcast();
   Stream<ApplePurchaseEvent> get events => _events.stream;

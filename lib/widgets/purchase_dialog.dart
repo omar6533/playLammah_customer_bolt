@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../config/app_config.dart';
+import '../config/store_flags.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_spacing.dart';
@@ -205,6 +206,7 @@ class PurchaseDialog {
     String? callbackUrl,
     String? successUrl,
   }) async {
+    if (kAppleStoreBuild) return false; // In-App Purchase only
     if (moyasarApiKey == null) {
       if (dialogContext.mounted) {
         CustomErrorDialog.show(
@@ -322,11 +324,23 @@ class _PurchaseDialogBodyState extends State<_PurchaseDialogBody> {
   /// On iOS only packages that exist as products in App Store Connect can be
   /// bought, and Apple's localized price is shown instead of ours.
   Future<List<GamePackage>> _loadPackages() async {
-    final packages = await _store.getActivePackages();
-    if (!_useApple) return packages;
-    _products = await AppleIapService.instance
-        .loadProducts(packages.map((p) => p.appleProductId).toSet());
-    return packages.where((p) => _products.containsKey(p.appleProductId)).toList();
+    if (!_useApple) return _store.getActivePackages();
+    // iOS sells the In-App Purchase products; their prices are set in
+    // App Store Connect, separately from the website's packages.
+    final ids = {for (final n in kAppleGamePackages) n: 'com.play.playLammh.games$n'};
+    _products = await AppleIapService.instance.loadProducts(ids.values.toSet());
+    return [
+      for (final e in ids.entries)
+        if (_products[e.value] case final product?)
+          GamePackage(
+            id: e.value,
+            title: e.key == 1 ? 'لعبة واحدة' : '${e.key} ألعاب',
+            priceSar: product.rawPrice,
+            color: AppColors.primaryRed,
+            gameCount: e.key,
+            appleProductId: e.value,
+          ),
+    ];
   }
   PromoCode? _promo;
   String? _promoError;

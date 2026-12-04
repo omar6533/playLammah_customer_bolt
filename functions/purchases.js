@@ -54,7 +54,17 @@ async function gamesForProduct(productId) {
       return { packageId: doc.id, title: d.title_ar || '', games };
     }
   }
-  return null;
+  // iOS packages are App Store Connect products named <bundle>.games<N>; the
+  // product id comes from Apple's verified transaction, so N can be trusted.
+  const m = productIdGames(productId);
+  return m ? { packageId: productId, title: `${m} games (App Store)`, games: m } : null;
+}
+
+/** Games in a `<bundle>.games<N>` product id, or 0. */
+function productIdGames(productId) {
+  const m = new RegExp(`^${BUNDLE_ID.replace(/\./g, '\\.')}\\.games(\\d{1,3})$`).exec(productId || '');
+  const n = m ? Number(m[1]) : 0;
+  return n > 0 && n <= 100 ? n : 0;
 }
 
 exports.redeemApplePurchase = onCall({ cors: true, maxInstances: 10 }, async (request) => {
@@ -142,4 +152,4 @@ exports.deleteAccount = onCall({ cors: true, maxInstances: 10 }, async (request)
   return { deleted: true };
 });
 
-exports._internal = { defaultProductId, claimedEnvironment, verifierFor };
+exports._internal = { defaultProductId, productIdGames, claimedEnvironment, verifierFor };
